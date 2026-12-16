@@ -617,15 +617,20 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   }
   /* when the film has finished and the arrow has shown for a moment, the page glides on down to the product by itself.
      Only once, only if you are still at the top and not touching the screen. */
-  /* the film stops at 8.5 s, while the phone is edge-on, before the camera pushes in on the back again
-     (close-up, pull back, push in felt restless). The last 1.3 s it slowly sinks into the dark, so it comes to rest, not cut. */
-  const END = 8.5, FADE = 1.3;
-  let ended = false;
+  /* the whole film plays to its last frame. Over the last 1.8 s it slows down (to about a third of its speed)
+     and sinks into the dark, so it comes to rest instead of stopping mid-movement. */
+  const SLOW = 1.8;
+  let ended = false, rate = 1;
   (function watch(){
     if (ended) return;
-    const t = video.currentTime;
-    if (!still && t > END - FADE) video.style.filter = `brightness(${(1 - .55 * Math.min(1, (t - (END - FADE)) / FADE)).toFixed(3)})`;
-    if (t >= END || video.ended) { ended = true; video.pause(); finish(); return; }
+    const d = video.duration, t = video.currentTime;
+    if (!still && d && d - t < SLOW) {
+      const p = Math.min(1, 1 - (d - t) / SLOW);
+      const r = Math.round((1 - .68 * p * (2 - p)) * 20) / 20;   /* eased, in steps of .05 so Safari does not stutter */
+      if (r !== rate) { rate = r; video.playbackRate = r; }
+      video.style.filter = `brightness(${(1 - .55 * p).toFixed(3)})`;
+    }
+    if (video.ended) { ended = true; finish(); return; }
     requestAnimationFrame(watch);
   })();
   video.addEventListener("ended", () => { if (!ended) { ended = true; finish(); } });
