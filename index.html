@@ -619,7 +619,7 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
      Only once, only if you are still at the top and not touching the screen. */
   /* the film is the clip forwards and then backwards, looping. The first time it reaches the turn
      (end of the forward half) the arrow shows and the page glides down, as when it used to stop. Only once. */
-  const TURN = 9.85;
+  const TURN = 12.3;   /* the turn: forward half incl. the slow motion before it (slowmo.m) */
   (function first(){   /* checked every frame until the turn, then it stops checking */
     if (video.currentTime < TURN) return requestAnimationFrame(first);
     root.classList.add("filmdone");
