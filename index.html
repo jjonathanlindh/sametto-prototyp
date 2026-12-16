@@ -260,9 +260,6 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
 .opts .sep{height:20px!important}
 .under .sp{font-size:12px}
 
-/* native stop at the product: the phone's own scroll physics settles here, no script fighting it */
-html{scroll-snap-type:y proximity}
-#kop{scroll-snap-align:start;scroll-snap-stop:always}
 </style>
 </head>
 <body>
@@ -510,7 +507,21 @@ html{scroll-snap-type:y proximity}
   }
   addEventListener("scroll", onScroll, {passive:true});
 
-  /* the stop at the product is native CSS scroll snap (#kop + html scroll-padding-top), nothing scripted */
+  /* gentle settle at the product: never touches the scroll while the finger or momentum is moving.
+     Only once scrolling has fully come to rest close to the product does the page glide the last bit. */
+  let restT, settling = false;
+  addEventListener("scroll", () => {
+    clearTimeout(restT);
+    if (settling) return;
+    restT = setTimeout(() => {
+      const target = Math.max(0, hero.offsetTop - Math.round(innerHeight * .06)), d = scrollY - target;
+      if (Math.abs(d) > 6 && Math.abs(d) < innerHeight * .28 && root.classList.contains("awake")) {
+        settling = true;
+        scrollTo({top: target, behavior: still ? "auto" : "smooth"});
+        setTimeout(() => settling = false, 700);
+      }
+    }, 180);
+  }, {passive:true});
 
   const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#";
   function decode(el){
