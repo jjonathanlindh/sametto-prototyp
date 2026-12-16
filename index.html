@@ -81,8 +81,9 @@ nav ul a{text-decoration:none}
 .hero .under{position:absolute;left:0;right:0;top:calc(37% + min(27svh,52vw,340px) + 12px);text-align:center;margin:0;display:grid;justify-items:center;gap:6px}
 .hero.in .under{transition-delay:1s}
 .under .nm{margin:0;font-size:clamp(22px,5.6vw,30px);font-weight:200;letter-spacing:-.02em}
-.under .sp{margin:0;transition:opacity .35s var(--ease)}
-.under .sp.swap{opacity:0}
+.under .sp{margin:0;transition:opacity .22s var(--ease),transform .22s var(--ease),filter .22s var(--ease)}
+.under .sp.swap{opacity:0;transform:translateY(-6px);filter:blur(3px)}   /* old text leaves upwards */
+.under .sp.enter{opacity:0;transform:translateY(6px);filter:blur(3px);transition:none}   /* new text comes from below */
 .under .opts{display:flex;align-items:center;gap:18px;margin-top:8px}
 .sw{width:30px;height:30px;border-radius:50%;border:1px solid transparent;background:none;cursor:pointer;position:relative;padding:0}
 .sw::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed var(--c)}
@@ -325,6 +326,16 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
 
 /* a little air between the two T's in the brand name */
 .giant .tt{margin-left:.07em}
+/* "Don't cut": nothing just appears, everything comes from somewhere */
+.slide>.shot{grid-area:1/1}
+.slide>.ghost{opacity:0;transition:opacity .34s var(--ease);pointer-events:none}   /* the new stitch fades in on top of the old */
+.slide>.ghost.on{opacity:1}
+.flyer{position:fixed;z-index:60;pointer-events:none;object-fit:contain;filter:drop-shadow(0 20px 24px rgba(0,0,0,.6));transform-origin:0 0}
+.bag.bump{animation:bump .42s var(--ease)}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.22);color:#fbf9f5}100%{transform:scale(1)}}
+::view-transition-group(case){animation-duration:.46s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+::view-transition-old(case),::view-transition-new(case){height:100%;object-fit:contain}
 </style>
 </head>
 <body>
@@ -554,7 +565,12 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   /* buy bar: one slim line; choices live under the case */
   let stitch = "rod", model = "iPhone 17 Pro", mag = false, bag = 0, noteT;
   const spec = $("spec");
-  function swapSpec(fn){ spec.classList.add("swap"); setTimeout(() => { fn(); spec.classList.remove("swap"); }, 250); }
+  /* the variant line rolls: the old text leaves upwards, the new comes in from below */
+  function swapSpec(fn){
+    if (still) return fn();
+    spec.classList.add("swap");
+    setTimeout(() => { fn(); spec.classList.remove("swap"); spec.classList.add("enter"); void spec.offsetWidth; spec.classList.remove("enter"); }, 200);
+  }
   function total(){ $("sum").textContent = mag ? "1 790 kr" : "1 195 kr"; }
   function list(open){ root.classList.toggle("listing", open); $("pick").setAttribute("aria-expanded", open); }
   $("models").innerHTML = models.map(m => `<li><button type="button" role="option" aria-selected="${m === model}">${m}</button></li>`).join("");
@@ -569,16 +585,34 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   });
   document.addEventListener("click", e => { if (!e.target.closest("#models,#pick")) list(false); });
   $("stitch").innerHTML = stitches.map(s => `<button type="button" class="sw" style="--c:${s.c}" data-id="${s.id}" aria-label="${s.name} söm" aria-pressed="${s.id === stitch}"></button>`).join("");
+  /* stitch change: the new case fades in on top of the old one, so the case never disappears */
+  let swapTok = 0;
+  function setStitch(id, animate){
+    stitch = id;
+    const s = stitches.find(s => s.id === id), key = id === "rod" ? "rod" : "neutral", tok = ++swapTok;
+    $("stitch").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.id === id));
+    if (animate) swapSpec(() => $("heroStitch").textContent = s.name + " söm"); else $("heroStitch").textContent = s.name + " söm";
+    document.querySelectorAll(".shot[data-rod]").forEach(im => {
+      const next = im.dataset[key];
+      im.parentNode.querySelectorAll(".ghost").forEach(g => g.remove());
+      if (im.getAttribute("src") === next) return;
+      if (!animate || still) { im.src = next; return; }
+      const g = new Image(); g.className = "shot ghost"; g.alt = ""; g.src = next;
+      im.after(g);
+      (g.decode ? g.decode() : Promise.resolve()).catch(() => {}).then(() => {
+        if (tok !== swapTok) return;
+        requestAnimationFrame(() => g.classList.add("on"));
+        setTimeout(() => {
+          if (tok !== swapTok) return;
+          im.src = next;
+          (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => g.remove());
+        }, 380);
+      });
+    });
+  }
   $("stitch").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    stitch = b.dataset.id;
-    const s = stitches.find(s => s.id === stitch);
-    $("stitch").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    swapSpec(() => $("heroStitch").textContent = s.name + " söm");
-    const src = stitch === "rod" ? "bilder/skal-urklipp.png" : "bilder/serie-neutral.png";
-    const shots = [...document.querySelectorAll(".shot[data-rod]")];
-    shots.forEach(im => { im.style.transition = "opacity .35s"; im.style.opacity = 0; });
-    setTimeout(() => shots.forEach(im => { im.src = im.dataset[stitch === "rod" ? "rod" : "neutral"]; im.style.opacity = 1; }), 300);
+    const b = e.target.closest("button"); if (!b || b.dataset.id === stitch) return;
+    setStitch(b.dataset.id, true);
   });
   $("mag").addEventListener("click", () => {
     mag = !mag;
@@ -586,9 +620,31 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
     $("mag").innerHTML = mag ? "<b>✓</b> MagSafe 595 kr" : "<b>+</b> MagSafe 595 kr";
     total();
   });
+  /* add to bag: a copy of the case flies up into the bag, and the bag counts up when it lands */
+  function flyToBag(){
+    const bagEl = $("bag");
+    const i = Math.round(trackEl.scrollLeft / Math.max(1, trackEl.clientWidth));
+    const src = trackEl.querySelectorAll(".slide")[i]?.querySelector(".shot:not(.ghost)");
+    if (still || !src || !bagEl.offsetParent) return Promise.resolve();
+    const a = src.getBoundingClientRect(), b = bagEl.getBoundingClientRect();
+    if (!a.width || a.bottom < 0 || a.top > innerHeight) return Promise.resolve();
+    const f = new Image(); f.className = "flyer"; f.alt = ""; f.src = src.currentSrc || src.src;
+    Object.assign(f.style, {left: a.left + "px", top: a.top + "px", width: a.width + "px", height: a.height + "px"});
+    document.body.appendChild(f);
+    const s = Math.min(1, 30 / a.height);
+    const tx = b.left + b.width / 2 - (a.left + a.width * s / 2), ty = b.top + b.height / 2 - (a.top + a.height * s / 2);
+    const anim = f.animate([
+      {transform: "translate(0,0) scale(1) rotate(0deg)", opacity: 1},
+      {transform: `translate(${a.width * .04}px,-18px) scale(.9) rotate(-4deg)`, opacity: 1, offset: .22},
+      {transform: `translate(${tx}px,${ty}px) scale(${s}) rotate(10deg)`, opacity: .85}
+    ], {duration: 620, easing: "cubic-bezier(.55,0,.2,1)"});
+    return anim.finished.catch(() => {}).then(() => f.remove());
+  }
+  function bump(){ const el = $("bag"); el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+  $("bag").addEventListener("animationend", () => $("bag").classList.remove("bump"));
   $("cta").addEventListener("click", () => {
-    bag += mag ? 2 : 1;
-    $("bag").textContent = `Bag (${bag})`;
+    const add = mag ? 2 : 1;
+    flyToBag().then(() => { bag += add; $("bag").textContent = `Bag (${bag})`; if (!still) bump(); });
     $("toast").textContent = `Tillagt / ${model} / ${$("heroStitch").textContent}. Prototyp.`;
     $("toast").classList.add("on"); clearTimeout(noteT);
     $("cta").classList.add("done"); $("ctaLbl").textContent = "Tillagd i varukorgen"; $("ctaAr").textContent = "✓";
@@ -681,6 +737,31 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   $("rows").innerHTML = specs.map(([k,v],i) => `<div><dt>${k}</dt><dd data-scramble>${v}${i === specs.length - 1 ? '<span class="caret"></span>' : ''}</dd></div>`).join("");
   $("boxlist").innerHTML = boxItems.map(([k,v]) => `<div><span>${k}</span><b data-scramble>${v}</b></div>`).join("");
   $("faq").innerHTML = faq.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+  /* series: the case you tap grows into the product at the top (shared element, View Transitions).
+     01 red and 02 neutral pick that stitch, 03 the wallet turns MagSafe on, 04 the folio is not in the prototype yet. */
+  document.querySelectorAll(".ser-item").forEach((a, i) => a.addEventListener("click", e => {
+    e.preventDefault();
+    const land = () => {
+      if (i < 2) setStitch(i === 1 ? "neutral" : "rod", false);
+      if (i === 2 && !mag) $("mag").click();
+      trackEl.scrollLeft = 0;
+      settling = true; setTimeout(() => { settling = false; lastY = scrollY; }, 700);
+      root.style.scrollBehavior = "auto"; scrollTo(0, restY()); root.style.scrollBehavior = "";
+      wasHome = true; peak = 0; place(); frame();
+    };
+    if (i === 3) {
+      scrollTo({top: restY(), behavior: still ? "auto" : "smooth"});
+      $("toast").textContent = "Plånboksskalet finns inte i prototypen än."; $("toast").classList.add("on");
+      clearTimeout(noteT); noteT = setTimeout(() => $("toast").classList.remove("on"), 2600);
+      return;
+    }
+    const img = a.querySelector("img"), main = $("mainShot");
+    if (still || !document.startViewTransition) { land(); return; }
+    img.style.viewTransitionName = "case";
+    const vt = document.startViewTransition(() => { img.style.viewTransitionName = ""; main.style.viewTransitionName = "case"; land(); });
+    vt.finished.finally(() => { main.style.viewTransitionName = ""; });
+  }));
 
   document.querySelectorAll("[data-scramble],.rv").forEach(el => io.observe(el));
   io.observe(hero);
