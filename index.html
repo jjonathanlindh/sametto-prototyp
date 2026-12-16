@@ -342,41 +342,50 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
 ::view-transition-group(case){animation-duration:.46s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 ::view-transition-old(case),::view-transition-new(case){height:100%;object-fit:contain}
-/* the bag: a dark sheet that rises over the page (sketch A) */
-.scrim{position:fixed;inset:0;z-index:44;background:rgba(5,5,6,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;touch-action:none}
+/* the bag: a dark sheet that rises over the page. Quiet: no boxes, no lines, the case in its own half light */
+.scrim{position:fixed;inset:0;z-index:44;background:rgba(5,5,6,.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;touch-action:none}
 .carting .scrim{pointer-events:auto}
 .carting .bar,.carting .toastline{opacity:0!important;pointer-events:none!important;transition:opacity .2s}
-.cart{position:fixed;left:50%;bottom:0;z-index:45;width:min(100%,460px);margin-left:calc(min(100%,460px) / -2);max-height:88dvh;display:flex;flex-direction:column;
-  background:linear-gradient(180deg,#151517 0%,#0e0e10 100%);border:1px solid #2c2c30;border-bottom:0;border-radius:26px 26px 0 0;transform:translateY(100%);
-  padding:0 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -30px 80px rgba(0,0,0,.5);overscroll-behavior:contain}
-.cgrab-zone{padding:10px 0 4px;touch-action:none}
-.cgrab{width:38px;height:4px;border-radius:4px;background:#3a3a3f;margin:0 auto 10px}
+.cart{position:fixed;left:50%;bottom:0;z-index:45;width:min(100%,460px);margin-left:calc(min(100%,460px) / -2);max-height:90dvh;display:flex;flex-direction:column;
+  background:radial-gradient(ellipse 80% 46% at 50% 30%,#1b1b1e 0%,#0d0d0f 70%);border-top:1px solid rgba(242,240,235,.07);border-radius:28px 28px 0 0;transform:translateY(100%);
+  padding:0 28px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -40px 120px rgba(0,0,0,.7);overscroll-behavior:contain}
+.cgrab-zone{padding:12px 0 0;touch-action:none}
+.cgrab{width:34px;height:3px;border-radius:3px;background:#2e2e32;margin:0 auto 18px}
 .chead{display:flex;justify-content:space-between;align-items:center}
-.cadded{margin:0;color:var(--bone)}.cadded i{font-style:normal;color:var(--red);margin-right:6px}
-.cx{background:none;border:0;color:var(--ash);cursor:pointer;min-height:40px;padding:0 0 0 12px}
-.cbody{overflow-y:auto;overscroll-behavior:contain;display:grid;gap:12px;padding:12px 0 6px;min-height:0}
-.cl{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.cl .thumb{height:104px;display:grid;place-items:center;background:radial-gradient(ellipse 60% 55% at 50% 45%,#2b2b2f 0%,#151517 70%);border-radius:4px}
-.cl .thumb img{height:92px;width:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.6))}
-.cn{margin:0;font-size:17px;font-weight:300}
-.cs{margin:3px 0 8px}
-.crow{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.cp{font-size:12px;letter-spacing:.06em;color:var(--bone)}
-.qty{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--ash)}
-.qty button{width:30px;height:30px;border:1px dashed #4a4a50;border-radius:50%;background:none;color:var(--bone);cursor:pointer;display:grid;place-items:center;padding:0;font:inherit}
-.cup{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px dashed #3a3a3f;border-radius:6px;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.cadded{margin:0;color:var(--smoke)}
+.cx{background:none;border:0;color:var(--smoke);cursor:pointer;min-height:40px;padding:0 0 0 12px}
+.cbody{overflow-y:auto;overscroll-behavior:contain;display:grid;gap:26px;padding:22px 0 30px;min-height:0;scrollbar-width:none}
+.cbody::-webkit-scrollbar{display:none}
+/* one piece: the case large and centred, floating in the dark */
+.cl{display:grid;justify-items:center;text-align:center;gap:0}
+.cl .thumb{height:clamp(150px,24dvh,210px);display:grid;place-items:center;margin-bottom:18px}
+.cl .thumb img{height:clamp(150px,24dvh,210px);width:auto;filter:drop-shadow(0 26px 30px rgba(0,0,0,.75)) drop-shadow(0 8px 12px rgba(0,0,0,.5))}
+.cn{margin:0;font-size:22px;font-weight:200;letter-spacing:-.015em}
+.cs{margin:6px 0 12px;color:var(--smoke)}
+.crow{display:flex;justify-content:center;align-items:center;gap:22px}
+.cp{font-size:12px;letter-spacing:.08em;color:var(--ash)}
+.qty{display:flex;align-items:center;gap:4px;font-family:var(--mono);font-size:12px;color:var(--ash)}
+.qty button{width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--smoke);cursor:pointer;display:grid;place-items:center;padding:0;font:inherit;font-size:14px}
+.qty button:hover{color:var(--bone)}
+/* several pieces: smaller, side by side in a quiet column */
+.cart.many .cl{grid-template-columns:96px minmax(0,1fr);justify-items:start;text-align:left;column-gap:18px;align-items:center}
+.cart.many .cl .thumb{grid-row:span 3;height:110px;margin:0;justify-self:center}
+.cart.many .cl .thumb img{height:104px}
+.cart.many .cn{font-size:18px}
+.cart.many .crow{justify-content:flex-start}
+/* the wallet, offered once, as quietly as on the product: one line of text */
+.cup{justify-self:center;background:none;border:0;color:var(--ash);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;min-height:40px;padding:0 6px}
+.cup b{color:var(--red);font-weight:400;margin-right:6px}
+.cup:hover{color:var(--bone)}
 .cup[hidden]{display:none}
-.cup img{height:52px;width:52px;object-fit:contain}
-.cup b{font-weight:400;font-size:14px;display:block}.cup small{color:var(--smoke);font-size:12px}
-.cadd{color:var(--bone);border:1px solid #4a4a50;border-radius:999px;padding:7px 12px;white-space:nowrap}
-.cempty{color:var(--ash);margin:8px 0}
-.cfoot{display:grid;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
-.cfoot .crow>span:first-child{color:var(--ash);font-size:14px}
-.ctot>span{font-size:17px!important;color:var(--bone)!important}
-.cgo{max-width:none!important;width:100%;margin-top:6px}
-.ckeep{background:none;border:0;color:var(--ash);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#4a4a50;cursor:pointer;min-height:40px}
-.cnote{margin:0;text-align:center;color:var(--ash);min-height:0}.cnote:empty{display:none}
-.ctrust{margin:0;text-align:center}
+.cempty{color:var(--smoke);margin:30px 0;text-align:center}
+.cfoot{display:grid;gap:14px;padding-top:4px}
+.ctot{display:flex;justify-content:space-between;align-items:baseline}
+.ctot span:first-child{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--smoke)}
+.ctot .cp{font-size:15px;color:var(--bone)}
+.cgo{max-width:none!important;width:100%}
+.cnote{margin:0;text-align:center;color:var(--ash)}.cnote:empty{display:none}
+.ctrust{margin:0;text-align:center;color:#57555a}
 </style>
 </head>
 <body>
@@ -438,24 +447,18 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   <div class="scrim" id="scrim" aria-hidden="true"></div>
   <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-label="Din bag" aria-hidden="true" inert>
     <div class="cgrab-zone"><div class="cgrab"></div>
-      <div class="chead"><p class="mono cadded"><i>✓</i> Din bag</p><button class="cx mono" id="cartClose" type="button" aria-label="Stäng bagen">Stäng</button></div>
+      <div class="chead"><p class="mono cadded">Din bag</p><button class="cx mono" id="cartClose" type="button" aria-label="Stäng bagen">Stäng</button></div>
     </div>
     <div class="cbody">
-      <div id="cartLines"></div>
+      <div id="cartLines" style="display:grid;gap:30px"></div>
       <p class="cempty" id="cartEmpty" hidden>Bagen är tom.</p>
-      <button class="cup" id="cartUp" type="button">
-        <img src="bilder/serie-planbok.png" alt="">
-        <span><b>MagSafe-plånbok</b><small>Samma söm, fäster på skalet</small></span>
-        <span class="cadd mono">+ 595 kr</span>
-      </button>
+      <button class="cup" id="cartUp" type="button"><b>+</b>MagSafe-plånbok 595 kr</button>
     </div>
     <div class="cfoot">
-      <div class="crow"><span>Frakt</span><span class="cp mono">Fri</span></div>
-      <div class="crow ctot"><span>Totalt</span><span class="cp mono" id="cartTot">0 kr</span></div>
+      <div class="ctot"><span>Totalt</span><span class="cp mono" id="cartTot">0 kr</span></div>
       <button class="buybtn stitched cgo" id="cartGo" type="button"><span class="lbl">Till kassan</span><span class="ar" aria-hidden="true">→</span></button>
       <p class="mono cnote" id="cartNote" aria-live="polite"></p>
-      <button class="ckeep" id="cartKeep" type="button">Fortsätt titta</button>
-      <p class="mono ctrust">30 dagars öppet köp / Säker betalning</p>
+      <p class="mono ctrust">Fri frakt / 30 dagars öppet köp</p>
     </div>
   </aside>
 
@@ -705,7 +708,7 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   function addLine(kind){
     const key = kind === "wallet" ? "wallet" : `case|${model}|${stitch}`;
     let l = cart.find(l => l.key === key);
-    if (l) l.qty++; else cart.unshift(l = {key, kind, model, stitch, qty: 1});
+    if (l) l.qty++; else cart[kind === "wallet" ? "push" : "unshift"](l = {key, kind, model, stitch, qty: 1});   /* cases on top, the wallet under them */
     return l;
   }
   function renderCart(){
@@ -719,6 +722,7 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
           <div class="crow"><div class="qty"><button type="button" data-q="-1" aria-label="En mindre">−</button><span>${l.qty}</span><button type="button" data-q="1" aria-label="En till">+</button></div><span class="cp mono">${kr(PRICE[l.kind] * l.qty)}</span></div>
         </div>
       </div>`).join("");
+    sheet.classList.toggle("many", cart.length > 1);
     const hasWallet = cart.some(l => l.kind === "wallet");
     $("cartUp").hidden = hasWallet || !cart.length;
     $("cartEmpty").hidden = !!cart.length;
@@ -763,7 +767,6 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
     sheet.animate([{transform: from === "none" ? "none" : from},{transform:"translateY(100%)"}], {duration:280, easing:"cubic-bezier(.4,0,1,1)", fill:"forwards"}).finished.then(done);
   }
   $("cartClose").addEventListener("click", closeCart);
-  $("cartKeep").addEventListener("click", closeCart);
   scrim.addEventListener("click", closeCart);
   addEventListener("keydown", e => { if (e.key === "Escape" && cartOpen) closeCart(); });
   $("bag").addEventListener("click", () => { renderCart(); openCart(); });
