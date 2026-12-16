@@ -469,19 +469,31 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
     if (video.ended) return;                         /* played once: it stays on its last frame */
     e.isIntersecting ? video.play().catch(() => {}) : video.pause();
   }), {threshold:.25}).observe($("film"));
-  /* when the film has finished and the arrow is up: a small nudge down, then back, as a hint that there is more below.
+  /* a slow, eased glide (the browser's own smooth scroll is too quick); any touch or wheel cancels it */
+  function glideTo(y, ms){
+    if (still) { scrollTo(0, y); return; }
+    const y0 = scrollY, dy = y - y0, t0 = performance.now();
+    let stop = false;
+    const cancel = () => { stop = true; };
+    addEventListener("touchstart", cancel, {once:true, passive:true});
+    addEventListener("wheel", cancel, {once:true, passive:true});
+    root.style.scrollBehavior = "auto";
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    (function step(now){
+      if (stop) { root.style.scrollBehavior = ""; return; }
+      const t = Math.min(1, (now - t0) / ms);
+      scrollTo(0, Math.round(y0 + dy * ease(t)));
+      if (t < 1) requestAnimationFrame(step); else root.style.scrollBehavior = "";
+    })(t0);
+  }
+  /* when the film has finished and the arrow has shown for a moment, the page glides on down to the product by itself.
      Only once, only if you are still at the top and not touching the screen. */
   video.addEventListener("ended", () => {
     root.classList.add("filmdone");
-    if (still) return;
     setTimeout(() => {
       if (scrollY > 8 || touching) return;
-      scrollTo({top: Math.round(innerHeight * .14), behavior: "smooth"});
-      setTimeout(() => {
-        const peak = Math.round(innerHeight * .14);
-        if (!touching && Math.abs(scrollY - peak) < 30) scrollTo({top: 0, behavior: "smooth"});
-      }, 750);
-    }, 1700);
+      glideTo(Math.max(0, $("kop").offsetTop - Math.round(innerHeight * .06)), 1700);
+    }, 1400);
   });
   $("next").addEventListener("click", e => {
     e.preventDefault();
