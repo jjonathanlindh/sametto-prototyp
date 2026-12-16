@@ -289,7 +289,7 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
    and its content is laid out in a centred column between the top menu and the buy bar.
    So wherever the page stops on it, it is centred on every phone, without measuring anything. */
 .stage{display:contents}
-@media (max-width:760px){
+@media (min-width:0px){
   .hero{height:100svh;height:100dvh;min-height:520px;box-sizing:border-box;padding:68px 0 96px;
     display:flex;flex-direction:column;justify-content:center;align-items:center}
   .hero .eyebrow{position:static;margin:0}
@@ -299,6 +299,28 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   .stage .track{top:50%!important;height:calc(var(--shot) + 120px)!important}
   .stage .shot{height:var(--shot)!important}
   .hero .under{position:static!important;margin-top:6px}
+}
+
+/* DESKTOP */
+@media (min-width:1000px){
+  /* film: the portrait film sits as a tall panel on the right, the line large on the left */
+  .film video{object-fit:cover!important;left:auto!important;right:0!important;width:min(56vw,calc(100svh * .78))!important;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 100%),linear-gradient(180deg,transparent 0%,#000 12%,#000 85%,transparent 100%)!important;
+    mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+  .film::after{background:radial-gradient(ellipse 60% 90% at 72% 50%,transparent 50%,rgba(10,10,11,.7) 100%)!important}
+  .film .cap{left:max(64px,7vw)!important;right:auto!important;bottom:auto!important;top:50%!important;transform:translateY(-50%);text-align:left!important;max-width:40vw}
+  .filmdone .film .cap{transform:translateY(calc(-50% - 24px))!important}
+  .film .cap .line{font-size:clamp(48px,4.6vw,76px)!important;line-height:1.02;margin-bottom:22px!important}
+  .film .cue{margin:28px 0 0!important}
+  .next{left:max(64px,7vw)!important;transform:translate(0,12px)!important;justify-items:start;padding:10px 0}
+  .filmdone .next{transform:none!important}
+  /* product section: a bigger case, the name and choices with more weight */
+  .hero{padding:84px 0 118px!important}
+  .stage{--shot:max(300px, min(calc(100dvh - 470px), 620px))!important}
+  .stage .giant{font-size:min(20vw,calc(var(--shot) * .56))!important}
+  .under .nm{font-size:36px!important}
+  .under .sp{font-size:12px}
+  .rate{font-size:11px!important}
 }
 </style>
 </head>
@@ -491,7 +513,7 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   /* where the page rests on the product. On phones the visible height changes with the browser bars,
      so it is measured: the block from "Series 01" down to the stitch choices is centred in the free space
      between the top menu and the buy bar, using the height the screen has right now. */
-  const phone = () => innerWidth < 760;
+  const phone = () => true;   /* the centred full-screen layout is used on every screen now */
   function restY(){ return phone() ? $("kop").offsetTop : Math.max(0, $("kop").offsetTop - Math.round(innerHeight * .06)); }
   function glideY(){ return phone() ? $("kop").offsetTop : $("kop").offsetTop + Math.round(innerHeight * .03); }
 
