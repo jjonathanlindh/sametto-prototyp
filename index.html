@@ -275,7 +275,7 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
 
 /* film plays once, rests on its last frame, then invites you down */
 .film video{transition:opacity 2.2s var(--ease) .3s,filter 1.8s var(--ease)}
-.filmdone .film video{filter:brightness(.45)}
+.filmdone .film video{filter:brightness(.62)}
 .filmdone .film .cap{transform:translateY(-64px);transition:opacity 1.6s var(--ease),transform 1.4s var(--ease)}
 .filmdone .film .cue{opacity:0}
 .next{position:absolute;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));z-index:3;transform:translate(-50%,12px);opacity:0;pointer-events:none;
@@ -588,7 +588,7 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   /* film plays while on screen */
   new IntersectionObserver(es => es.forEach(e => {
     if (!root.classList.contains("awake")) return;
-    if (video.ended || ended) return;               /* played once: it stays on its last frame */
+    if (video.ended) return;                         /* played once: it stays on its last frame */
     e.isIntersecting ? video.play().catch(() => {}) : video.pause();
   }), {threshold:.25}).observe($("film"));
   /* where the page rests on the product. On phones the visible height changes with the browser bars,
@@ -617,30 +617,13 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   }
   /* when the film has finished and the arrow has shown for a moment, the page glides on down to the product by itself.
      Only once, only if you are still at the top and not touching the screen. */
-  /* the whole film plays to its last frame. Over the last 1.8 s it slows down (to about a third of its speed)
-     and sinks into the dark, so it comes to rest instead of stopping mid-movement. */
-  const SLOW = 1.8;
-  let ended = false, rate = 1;
-  (function watch(){
-    if (ended) return;
-    const d = video.duration, t = video.currentTime;
-    if (!still && d && d - t < SLOW) {
-      const p = Math.min(1, 1 - (d - t) / SLOW);
-      const r = Math.round((1 - .68 * p * (2 - p)) * 20) / 20;   /* eased, in steps of .05 so Safari does not stutter */
-      if (r !== rate) { rate = r; video.playbackRate = r; }
-      video.style.filter = `brightness(${(1 - .55 * p).toFixed(3)})`;
-    }
-    if (video.ended) { ended = true; finish(); return; }
-    requestAnimationFrame(watch);
-  })();
-  video.addEventListener("ended", () => { if (!ended) { ended = true; finish(); } });
-  function finish(){
+  video.addEventListener("ended", () => {
     root.classList.add("filmdone");
     setTimeout(() => {
       if (scrollY > 8 || touching) return;
       glideTo(glideY(), 1700);
     }, 1400);
-  }
+  });
   $("next").addEventListener("click", e => {
     e.preventDefault();
     scrollTo({top: restY(), behavior: still ? "auto" : "smooth"});
