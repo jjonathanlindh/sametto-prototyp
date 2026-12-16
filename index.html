@@ -469,6 +469,9 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
     if (video.ended) return;                         /* played once: it stays on its last frame */
     e.isIntersecting ? video.play().catch(() => {}) : video.pause();
   }), {threshold:.25}).observe($("film"));
+  /* where the page rests on the product: a little below its top so the choices sit clear of the buy bar */
+  function restY(){ return $("kop").offsetTop + Math.round(innerHeight * .03); }
+
   /* a slow, eased glide (the browser's own smooth scroll is too quick); any touch or wheel cancels it */
   function glideTo(y, ms){
     if (still) { scrollTo(0, y); return; }
@@ -492,12 +495,12 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
     root.classList.add("filmdone");
     setTimeout(() => {
       if (scrollY > 8 || touching) return;
-      glideTo(Math.max(0, $("kop").offsetTop - Math.round(innerHeight * .06)), 1700);
+      glideTo(restY(), 1700);
     }, 1400);
   });
   $("next").addEventListener("click", e => {
     e.preventDefault();
-    scrollTo({top: Math.max(0, $("kop").offsetTop - Math.round(innerHeight * .06)), behavior: still ? "auto" : "smooth"});
+    scrollTo({top: restY(), behavior: still ? "auto" : "smooth"});
   });
 
   /* buy bar: one slim line; choices live under the case */
@@ -561,7 +564,7 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
     nav.classList.toggle("scrolled", scrollY > 40);
     if (still) return;
     /* like variant 4: the case lifts and turns a little, but only after the hold has ended */
-    const r = hero.getBoundingClientRect(), h = hero.clientHeight, stuck = innerHeight * .06;
+    const r = hero.getBoundingClientRect(), h = hero.clientHeight, stuck = -Math.round(innerHeight * .03);
     const p = Math.max(0, Math.min(1, (stuck - r.top) / h));  /* 0 while the product sits in its resting place */
     trackEl.style.transform = `translate3d(0,calc(-50% + 10px + ${(-p * h * .18).toFixed(1)}px),0) rotate(${(p * -5).toFixed(2)}deg)`;
   }
@@ -577,7 +580,7 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   addEventListener("touchend", () => { touching = false; armRest(); }, {passive:true});
   function settle(){
     if (touching || settling || !root.classList.contains("awake")) return;
-    const target = Math.max(0, hero.offsetTop - Math.round(innerHeight * .06)), d = scrollY - target;
+    const target = restY(), d = scrollY - target;
     const reach = innerHeight * .4;                 /* how close counts as "nearby" */
     const fast = peak > 2.6; peak = 0;               /* a quick flick (over ~2600 px/s) is allowed to fly past */
     if (Math.abs(d) <= 4) { wasHome = true; return; }
