@@ -283,6 +283,13 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
 .next i{display:block;width:22px;height:22px;border-right:1px solid var(--bone);border-bottom:1px solid var(--bone);transform:rotate(45deg);animation:nudge 2s var(--ease) infinite}
 .next i::after{content:"";display:block;width:22px;height:22px;border-right:1px dashed rgba(196,20,47,.8);border-bottom:1px dashed rgba(196,20,47,.8);transform:translate(5px,5px)}
 @keyframes nudge{0%,100%{translate:0 -4px;opacity:.6}50%{translate:0 4px;opacity:1}}
+
+/* short phone screens (browser bars showing): a slightly smaller case so everything breathes */
+@media (max-height:720px) and (max-width:760px){
+  .shot{height:min(47svh,96vw,620px)!important}
+  .track{height:calc(min(47svh,96vw,620px) + 120px)!important}
+  .giant{font-size:min(20vw,30svh)!important}
+}
 </style>
 </head>
 <body>
@@ -469,10 +476,19 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
     if (video.ended) return;                         /* played once: it stays on its last frame */
     e.isIntersecting ? video.play().catch(() => {}) : video.pause();
   }), {threshold:.25}).observe($("film"));
-  /* where the page rests on the product (stop, settle and "Se skalet") */
-  function restY(){ return Math.max(0, $("kop").offsetTop - Math.round(innerHeight * .06)); }
-  /* the automatic glide after the film lands a little lower, so the stitch choices are clear of the buy bar */
-  function glideY(){ return $("kop").offsetTop + Math.round(innerHeight * .03); }
+  /* where the page rests on the product. On phones the visible height changes with the browser bars,
+     so it is measured: the block from "Series 01" down to the stitch choices is centred in the free space
+     between the top menu and the buy bar, using the height the screen has right now. */
+  function centredY(){
+    const top = $("kop").querySelector(".eyebrow").getBoundingClientRect().top + scrollY;
+    const bottom = $("kop").querySelector(".under .opts").getBoundingClientRect().bottom + scrollY;
+    const vh = (window.visualViewport ? visualViewport.height : innerHeight);
+    const freeTop = 64, freeBottom = vh - 104;                     /* under the menu, above the buy bar */
+    return Math.max(0, Math.round((top + bottom) / 2 - (freeTop + freeBottom) / 2));
+  }
+  const phone = () => innerWidth < 760;
+  function restY(){ return phone() ? centredY() : Math.max(0, $("kop").offsetTop - Math.round(innerHeight * .06)); }
+  function glideY(){ return phone() ? centredY() : $("kop").offsetTop + Math.round(innerHeight * .03); }
 
   /* a slow, eased glide (the browser's own smooth scroll is too quick); any touch or wheel cancels it */
   function glideTo(y, ms){
@@ -561,12 +577,15 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   const hero = $("kop"), nav = $("nav");
   const trackEl = $("track");
   let ticking = false;
+  let stuckC = null;
+  const stuckAt = () => stuckC ?? (stuckC = hero.offsetTop - Math.max(restY(), glideY()) - 8);
+  addEventListener("resize", () => stuckC = null);
   function frame(){
     ticking = false;
     nav.classList.toggle("scrolled", scrollY > 40);
     if (still) return;
     /* like variant 4: the case lifts and turns a little, but only after the hold has ended */
-    const r = hero.getBoundingClientRect(), h = hero.clientHeight, stuck = -Math.round(innerHeight * .03);  /* lift only starts below the lowest resting point */
+    const r = hero.getBoundingClientRect(), h = hero.clientHeight, stuck = stuckAt();  /* lift only starts below the resting point */
     const p = Math.max(0, Math.min(1, (stuck - r.top) / h));  /* 0 while the product sits in its resting place */
     trackEl.style.transform = `translate3d(0,calc(-50% + 10px + ${(-p * h * .18).toFixed(1)}px),0) rotate(${(p * -5).toFixed(2)}deg)`;
   }
