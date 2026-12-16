@@ -284,11 +284,21 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
 .next i::after{content:"";display:block;width:22px;height:22px;border-right:1px dashed rgba(196,20,47,.8);border-bottom:1px dashed rgba(196,20,47,.8);transform:translate(5px,5px)}
 @keyframes nudge{0%,100%{translate:0 -4px;opacity:.6}50%{translate:0 4px;opacity:1}}
 
-/* short phone screens (browser bars showing): a slightly smaller case so everything breathes */
-@media (max-height:720px) and (max-width:760px){
-  .shot{height:min(47svh,96vw,620px)!important}
-  .track{height:calc(min(47svh,96vw,620px) + 120px)!important}
-  .giant{font-size:min(20vw,30svh)!important}
+
+/* PHONE LAYOUT: the product section is exactly the visible screen (dvh follows Safari's bars),
+   and its content is laid out in a centred column between the top menu and the buy bar.
+   So wherever the page stops on it, it is centred on every phone, without measuring anything. */
+.stage{display:contents}
+@media (max-width:760px){
+  .hero{height:100svh;height:100dvh;min-height:520px;box-sizing:border-box;padding:68px 0 96px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .hero .eyebrow{position:static;margin:0}
+  .stage{display:block;position:relative;width:100%;flex:none;
+    --shot:max(220px, min(calc(100dvh - 400px), 100vw, 600px));height:calc(var(--shot) + 24px)}
+  .stage .giant{top:50%;font-size:min(22.4vw,calc(var(--shot) * .5))}
+  .stage .track{top:50%!important;height:calc(var(--shot) + 120px)!important}
+  .stage .shot{height:var(--shot)!important}
+  .hero .under{position:static!important;margin-top:6px}
 }
 </style>
 </head>
@@ -321,12 +331,14 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
 
   <section class="hero" id="kop" aria-label="Köp skalet">
     <p class="eyebrow mono">Series 01 — <b>Alcantara®</b></p>
+    <div class="stage">
     <p class="giant" aria-hidden="true">SAMETTO</p>
     <div class="track" id="track" aria-label="Bilder på skalet, svep åt sidan">
       <figure class="slide"><img class="shot" id="mainShot" data-rod="bilder/skal-urklipp.png" data-neutral="bilder/serie-neutral.png" src="bilder/skal-urklipp.png" alt="Skal i svart Alcantara med röd söm runt kanten och kameraring i matt svart metall"></figure>
       <figure class="slide"><img class="shot" data-rod="bilder/vinkel-ovan.png" data-neutral="bilder/vinkel-ovan-neutral.png" src="bilder/vinkel-ovan.png" alt="Skalet snett ovanifrån: kameraringen och sömmen runt hörnet" loading="lazy"></figure>
       <figure class="slide"><img class="shot" data-rod="bilder/vinkel-sida.png" data-neutral="bilder/vinkel-sida-neutral.png" src="bilder/vinkel-sida.png" alt="Skalet från sidan: den vikta kanten, sömmen och metallknapparna" loading="lazy"></figure>
       <figure class="slide"><img class="shot" src="bilder/vinkel-fram.png" alt="Skalet på telefonen framifrån: den vikta kanten runt skärmen" loading="lazy"></figure>
+    </div>
     </div>
     <div class="under">
       <p class="nm">Svart Alcantara</p>
@@ -479,16 +491,9 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   /* where the page rests on the product. On phones the visible height changes with the browser bars,
      so it is measured: the block from "Series 01" down to the stitch choices is centred in the free space
      between the top menu and the buy bar, using the height the screen has right now. */
-  function centredY(){
-    const top = $("kop").querySelector(".eyebrow").getBoundingClientRect().top + scrollY;
-    const bottom = $("kop").querySelector(".under .opts").getBoundingClientRect().bottom + scrollY;
-    const vh = (window.visualViewport ? visualViewport.height : innerHeight);
-    const freeTop = 64, freeBottom = vh - 104;                     /* under the menu, above the buy bar */
-    return Math.max(0, Math.round((top + bottom) / 2 - (freeTop + freeBottom) / 2));
-  }
   const phone = () => innerWidth < 760;
-  function restY(){ return phone() ? centredY() : Math.max(0, $("kop").offsetTop - Math.round(innerHeight * .06)); }
-  function glideY(){ return phone() ? centredY() : $("kop").offsetTop + Math.round(innerHeight * .03); }
+  function restY(){ return phone() ? $("kop").offsetTop : Math.max(0, $("kop").offsetTop - Math.round(innerHeight * .06)); }
+  function glideY(){ return phone() ? $("kop").offsetTop : $("kop").offsetTop + Math.round(innerHeight * .03); }
 
   /* a slow, eased glide (the browser's own smooth scroll is too quick); any touch or wheel cancels it */
   function glideTo(y, ms){
