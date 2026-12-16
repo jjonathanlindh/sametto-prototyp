@@ -259,6 +259,10 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
 .under .opts{gap:22px!important;margin-top:10px!important}
 .opts .sep{height:20px!important}
 .under .sp{font-size:12px}
+
+/* native stop at the product: the phone's own scroll physics settles here, no script fighting it */
+html{scroll-snap-type:y proximity}
+#kop{scroll-snap-align:start;scroll-snap-stop:always}
 </style>
 </head>
 <body>
@@ -506,25 +510,7 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   }
   addEventListener("scroll", onScroll, {passive:true});
 
-  /* stop at the product: a scroll that runs past it is caught and held there
-     for a moment; lift the finger and scroll again to move on.
-     Scrolling back above it re-arms the stop. */
-  let armed = true, lastY = scrollY, holdUntil = 0;
-  addEventListener("scroll", () => {
-    const y = scrollY, top = Math.max(0, hero.offsetTop - Math.round(innerHeight * .06)), now = performance.now();
-    if (now < holdUntil) { if (Math.abs(y - top) > 1) scrollTo(0, top); return; }
-    if (y < top - innerHeight * .6) armed = true;
-    const landed = Math.abs(y - top) <= 2, crossed = lastY < top && y > top + 2;
-    if (armed && (landed || crossed) && root.classList.contains("awake")) {
-      armed = false; holdUntil = now + 700;
-      root.style.scrollBehavior = "auto"; root.style.overflow = "hidden";
-      scrollTo(0, top);
-      if (navigator.vibrate) navigator.vibrate(8);
-      setTimeout(() => { root.style.overflow = ""; root.style.scrollBehavior = ""; lastY = scrollY; }, 700);
-      return;
-    }
-    lastY = y;
-  }, {passive:true});
+  /* the stop at the product is native CSS scroll snap (#kop + html scroll-padding-top), nothing scripted */
 
   const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#";
   function decode(el){
