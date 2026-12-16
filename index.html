@@ -303,10 +303,10 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
     <p class="eyebrow mono">Series 01 — <b>Alcantara®</b></p>
     <p class="giant" aria-hidden="true">SAMETTO</p>
     <div class="track" id="track" aria-label="Bilder på skalet, svep åt sidan">
-      <figure class="slide"><img class="shot" id="mainShot" src="bilder/skal-urklipp.png" alt="Skal i svart Alcantara med röd söm runt kanten och kameraring i matt svart metall"></figure>
-      <figure class="slide red-only"><img class="shot" src="bilder/vinkel-ovan.png" alt="Skalet snett ovanifrån: kameraringen och sömmen runt hörnet" loading="lazy"></figure>
-      <figure class="slide red-only"><img class="shot" src="bilder/vinkel-sida.png" alt="Skalet från sidan: den vikta kanten, sömmen och metallknapparna" loading="lazy"></figure>
-      <figure class="slide red-only"><img class="shot" src="bilder/vinkel-fram.png" alt="Skalet på telefonen framifrån, sömmen runt kanten" loading="lazy"></figure>
+      <figure class="slide"><img class="shot" id="mainShot" data-rod="bilder/skal-urklipp.png" data-neutral="bilder/serie-neutral.png" src="bilder/skal-urklipp.png" alt="Skal i svart Alcantara med röd söm runt kanten och kameraring i matt svart metall"></figure>
+      <figure class="slide"><img class="shot" data-rod="bilder/vinkel-ovan.png" data-neutral="bilder/vinkel-ovan-neutral.png" src="bilder/vinkel-ovan.png" alt="Skalet snett ovanifrån: kameraringen och sömmen runt hörnet" loading="lazy"></figure>
+      <figure class="slide"><img class="shot" data-rod="bilder/vinkel-sida.png" data-neutral="bilder/vinkel-sida-neutral.png" src="bilder/vinkel-sida.png" alt="Skalet från sidan: den vikta kanten, sömmen och metallknapparna" loading="lazy"></figure>
+      <figure class="slide"><img class="shot" src="bilder/vinkel-fram.png" alt="Skalet på telefonen framifrån: den vikta kanten runt skärmen" loading="lazy"></figure>
     </div>
     <div class="under">
       <p class="nm">Svart Alcantara</p>
@@ -481,10 +481,9 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
     $("stitch").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
     swapSpec(() => $("heroStitch").textContent = s.name + " söm");
     const src = stitch === "rod" ? "bilder/skal-urklipp.png" : "bilder/serie-neutral.png";
-    const c = $("mainShot");
-    hero.classList.toggle("neutral", stitch !== "rod"); $("track").scrollTo({left:0});
-    c.style.transition = "opacity .35s"; c.style.opacity = 0;
-    setTimeout(() => { c.src = src; c.style.opacity = 1; }, 300);
+    const shots = [...document.querySelectorAll(".shot[data-rod]")];
+    shots.forEach(im => { im.style.transition = "opacity .35s"; im.style.opacity = 0; });
+    setTimeout(() => shots.forEach(im => { im.src = im.dataset[stitch === "rod" ? "rod" : "neutral"]; im.style.opacity = 1; }), 300);
   });
   $("mag").addEventListener("click", () => {
     mag = !mag;
