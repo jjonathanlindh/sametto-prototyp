@@ -469,8 +469,10 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
     if (video.ended) return;                         /* played once: it stays on its last frame */
     e.isIntersecting ? video.play().catch(() => {}) : video.pause();
   }), {threshold:.25}).observe($("film"));
-  /* where the page rests on the product: a little below its top so the choices sit clear of the buy bar */
-  function restY(){ return $("kop").offsetTop + Math.round(innerHeight * .03); }
+  /* where the page rests on the product (stop, settle and "Se skalet") */
+  function restY(){ return Math.max(0, $("kop").offsetTop - Math.round(innerHeight * .06)); }
+  /* the automatic glide after the film lands a little lower, so the stitch choices are clear of the buy bar */
+  function glideY(){ return $("kop").offsetTop + Math.round(innerHeight * .03); }
 
   /* a slow, eased glide (the browser's own smooth scroll is too quick); any touch or wheel cancels it */
   function glideTo(y, ms){
@@ -480,13 +482,13 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
     const cancel = () => { stop = true; };
     addEventListener("touchstart", cancel, {once:true, passive:true});
     addEventListener("wheel", cancel, {once:true, passive:true});
-    root.style.scrollBehavior = "auto";
+    root.style.scrollBehavior = "auto"; settling = true; setTimeout(() => settling = false, ms + 300);
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     (function step(now){
       if (stop) { root.style.scrollBehavior = ""; return; }
       const t = Math.min(1, (now - t0) / ms);
       scrollTo(0, Math.round(y0 + dy * ease(t)));
-      if (t < 1) requestAnimationFrame(step); else root.style.scrollBehavior = "";
+      if (t < 1) requestAnimationFrame(step); else { root.style.scrollBehavior = ""; wasHome = true; peak = 0; }   /* landed: the settle must not pull it back up */
     })(t0);
   }
   /* when the film has finished and the arrow has shown for a moment, the page glides on down to the product by itself.
@@ -495,7 +497,7 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
     root.classList.add("filmdone");
     setTimeout(() => {
       if (scrollY > 8 || touching) return;
-      glideTo(restY(), 1700);
+      glideTo(glideY(), 1700);
     }, 1400);
   });
   $("next").addEventListener("click", e => {
@@ -564,7 +566,7 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
     nav.classList.toggle("scrolled", scrollY > 40);
     if (still) return;
     /* like variant 4: the case lifts and turns a little, but only after the hold has ended */
-    const r = hero.getBoundingClientRect(), h = hero.clientHeight, stuck = -Math.round(innerHeight * .03);
+    const r = hero.getBoundingClientRect(), h = hero.clientHeight, stuck = -Math.round(innerHeight * .03);  /* lift only starts below the lowest resting point */
     const p = Math.max(0, Math.min(1, (stuck - r.top) / h));  /* 0 while the product sits in its resting place */
     trackEl.style.transform = `translate3d(0,calc(-50% + 10px + ${(-p * h * .18).toFixed(1)}px),0) rotate(${(p * -5).toFixed(2)}deg)`;
   }
