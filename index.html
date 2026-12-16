@@ -410,7 +410,7 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
 
 <main id="top">
   <section class="film" id="film" aria-label="Skalet snurrar">
-    <video id="video" src="bilder/snurr.mp4" poster="bilder/snurr-poster.jpg" muted playsinline preload="auto" aria-label="Skalet i svart Alcantara vänds långsamt i mörkret: sömmen, kameraringen och metallknapparna i närbild"></video>
+    <video id="video" src="bilder/snurr-loop.mp4" loop poster="bilder/snurr-poster.jpg" muted playsinline preload="auto" aria-label="Skalet i svart Alcantara vänds långsamt i mörkret: sömmen, kameraringen och metallknapparna i närbild"></video>
     <p class="cap mono"><span class="line">Wrapped like a dream car.</span>N° 01 / <b>Alcantara®</b><i class="cue" aria-hidden="true"></i></p>
     <a class="next mono" id="next" href="#kop" aria-label="Scrolla ner till skalet"><span>Se skalet</span><i aria-hidden="true"></i></a>
   </section>
@@ -588,7 +588,7 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   /* film plays while on screen */
   new IntersectionObserver(es => es.forEach(e => {
     if (!root.classList.contains("awake")) return;
-    if (video.ended) return;                         /* played once: it stays on its last frame */
+    /* the film loops forwards and backwards for as long as it is on screen */
     e.isIntersecting ? video.play().catch(() => {}) : video.pause();
   }), {threshold:.25}).observe($("film"));
   /* where the page rests on the product. On phones the visible height changes with the browser bars,
@@ -617,13 +617,17 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   }
   /* when the film has finished and the arrow has shown for a moment, the page glides on down to the product by itself.
      Only once, only if you are still at the top and not touching the screen. */
-  video.addEventListener("ended", () => {
+  /* the film is the clip forwards and then backwards, looping. The first time it reaches the turn
+     (end of the forward half) the arrow shows and the page glides down, as when it used to stop. Only once. */
+  const TURN = 9.85;
+  (function first(){   /* checked every frame until the turn, then it stops checking */
+    if (video.currentTime < TURN) return requestAnimationFrame(first);
     root.classList.add("filmdone");
     setTimeout(() => {
       if (scrollY > 8 || touching) return;
       glideTo(glideY(), 1700);
     }, 1400);
-  });
+  })();
   $("next").addEventListener("click", e => {
     e.preventDefault();
     scrollTo({top: restY(), behavior: still ? "auto" : "smooth"});
