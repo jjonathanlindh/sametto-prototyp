@@ -261,9 +261,6 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
 .under .sp{font-size:12px}
 
 
-/* the product holds still on screen for a stretch of scrolling: native sticky, no scripted scroll */
-.pin{position:relative;height:calc(max(100svh,600px) + 45svh)}
-.pin>#kop{position:sticky;top:6svh}
 .sheen{mix-blend-mode:normal!important;will-change:transform,background-position}
 .case{backface-visibility:hidden}
 </style>
@@ -294,7 +291,6 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
     <p class="cap mono"><span class="line">Wrapped like a dream car.</span>N° 01 / <b>Alcantara®</b><i class="cue" aria-hidden="true"></i></p>
   </section>
 
-  <div class="pin" id="pin">
   <section class="hero" id="kop" aria-label="Köp skalet">
     <p class="eyebrow mono">Series 01 — <b>Alcantara®</b></p>
     <p class="giant" aria-hidden="true">SAMETTO</p>
@@ -311,7 +307,6 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
       </div>
     </div>
   </section>
-  </div>
 
   <ul class="models" id="models" role="listbox" aria-label="Din telefon"></ul>
   <div class="bar" id="bar">
@@ -359,8 +354,7 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
   <section class="bleed" id="asken">
     <img src="bilder/asken.jpg" alt="Öppnad svart ask på mörk sten i en smal solstrimma; skalet i svart Alcantara ligger på silkespapper">
     <div class="wrap rv">
-      <h2>Öppnas<br>långsamt.</h2>
-      <p class="lede">Silkespapper och skalet i sin bädd. Allt ligger på plats innan du lyfter på locket.</p>
+      <h2>I asken.</h2>
       <div class="readout mono" id="boxlist"></div>
     </div>
   </section>
@@ -505,7 +499,7 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
 
   /* the case rises a little as its section scrolls by; no pointer needed */
   const hero = $("kop"), nav = $("nav");
-  const pin = $("pin"), caseEl = hero.querySelector(".case"), sheenEl = hero.querySelector(".sheen");
+  const caseEl = hero.querySelector(".case"), sheenEl = hero.querySelector(".sheen");
   let ticking = false;
   function frame(){
     ticking = false;
@@ -513,28 +507,43 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
     if (still) return;
     /* like variant 4: the case lifts and turns a little, but only after the hold has ended */
     const r = hero.getBoundingClientRect(), h = hero.clientHeight, stuck = innerHeight * .06;
-    const p = Math.max(0, Math.min(1, (stuck - r.top) / h));
+    const p = Math.max(0, Math.min(1, (stuck - r.top) / h));  /* 0 while the product sits in its resting place */
     const t = `translate(-50%,-50%) translate3d(0,${(-p * h * .18).toFixed(1)}px,0) rotate(${(p * -5).toFixed(2)}deg)`;
     caseEl.style.transform = t; sheenEl.style.transform = t;
   }
   function onScroll(){ if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   addEventListener("scroll", onScroll, {passive:true});
 
-  /* gentle settle at the product: never touches the scroll while the finger or momentum is moving.
-     Only once scrolling has fully come to rest close to the product does the page glide the last bit. */
-  let restT, settling = false;
+  /* speed-aware stop at the product. Nothing ever moves the page while a finger is on the glass.
+     When the scroll has come to rest:
+       - fast swipe: it rested far past the product, so nothing happens (you scrolled past it);
+       - calm scroll or a stop nearby: the page glides the last bit so the product sits centred. */
+  let restT, settling = false, touching = false, lastY = scrollY, lastT = performance.now(), peak = 0, wasHome = false;
+  addEventListener("touchstart", () => { touching = true; peak = 0; clearTimeout(restT); }, {passive:true});
+  addEventListener("touchend", () => { touching = false; armRest(); }, {passive:true});
+  function settle(){
+    if (touching || settling || !root.classList.contains("awake")) return;
+    const target = Math.max(0, hero.offsetTop - Math.round(innerHeight * .06)), d = scrollY - target;
+    const reach = innerHeight * .4;                 /* how close counts as "nearby" */
+    const fast = peak > 2.6; peak = 0;               /* a quick flick (over ~2600 px/s) is allowed to fly past */
+    if (Math.abs(d) <= 4) { wasHome = true; return; }
+    if (Math.abs(d) >= reach) wasHome = false;
+    const leaving = wasHome && d > 0;                /* you were on the product and moved on down: let go */
+    if (Math.abs(d) < reach && !fast && !leaving) {
+      settling = true;
+      scrollTo({top: target, behavior: still ? "auto" : "smooth"});
+      setTimeout(() => { settling = false; lastY = scrollY; wasHome = true; }, 800);
+    }
+  }
+  function armRest(){ clearTimeout(restT); restT = setTimeout(settle, 140); }
   addEventListener("scroll", () => {
-    clearTimeout(restT);
-    if (settling) return;
-    restT = setTimeout(() => {
-      const target = Math.max(0, pin.offsetTop - Math.round(innerHeight * .06)), d = scrollY - target;
-      if (d < -6 && d > -innerHeight * .28 && root.classList.contains("awake")) {
-        settling = true;
-        scrollTo({top: target, behavior: still ? "auto" : "smooth"});
-        setTimeout(() => settling = false, 700);
-      }
-    }, 180);
+    const now = performance.now(), dt = Math.max(1, now - lastT);
+    const v = Math.abs(scrollY - lastY) / dt;       /* px per ms */
+    if (dt < 100) peak = Math.max(peak, v);         /* fastest moment of this gesture */
+    lastY = scrollY; lastT = now;
+    if (!settling && !touching) armRest();
   }, {passive:true});
+  if ("onscrollend" in window) addEventListener("scrollend", () => { if (!settling && !touching) { clearTimeout(restT); settle(); } });
 
   const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#";
   function decode(el){
