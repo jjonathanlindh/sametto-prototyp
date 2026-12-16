@@ -469,7 +469,20 @@ footer .note{text-transform:none;letter-spacing:.02em;max-width:52ch;margin-top:
     if (video.ended) return;                         /* played once: it stays on its last frame */
     e.isIntersecting ? video.play().catch(() => {}) : video.pause();
   }), {threshold:.25}).observe($("film"));
-  video.addEventListener("ended", () => root.classList.add("filmdone"));
+  /* when the film has finished and the arrow is up: a small nudge down, then back, as a hint that there is more below.
+     Only once, only if you are still at the top and not touching the screen. */
+  video.addEventListener("ended", () => {
+    root.classList.add("filmdone");
+    if (still) return;
+    setTimeout(() => {
+      if (scrollY > 8 || touching) return;
+      scrollTo({top: Math.round(innerHeight * .14), behavior: "smooth"});
+      setTimeout(() => {
+        const peak = Math.round(innerHeight * .14);
+        if (!touching && Math.abs(scrollY - peak) < 30) scrollTo({top: 0, behavior: "smooth"});
+      }, 750);
+    }, 1700);
+  });
   $("next").addEventListener("click", e => {
     e.preventDefault();
     scrollTo({top: Math.max(0, $("kop").offsetTop - Math.round(innerHeight * .06)), behavior: still ? "auto" : "smooth"});
