@@ -176,10 +176,6 @@ summary::after{content:"+";font-family:var(--mono);color:var(--smoke);transition
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0 0 22px;color:var(--ash);font-size:15px;max-width:60ch}
 
-@media(min-width:861px){
-  #namnet>img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%),linear-gradient(180deg,transparent 0,#000 22%,#000 68%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 45%),linear-gradient(180deg,transparent 0,#000 22%,#000 68%,transparent 100%);mask-composite:intersect}
-  #namnet{margin-bottom:clamp(48px,6vw,88px)}
-}
 /* footer: same ground as the page, one fine red seam between the questions and the footer */
 footer .wrap::before{content:"";display:block;height:2px;margin-bottom:14px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='2'%3E%3Crect x='2.5' y='.25' width='9' height='1.5' rx='.75' fill='%23c4142f'/%3E%3C/svg%3E") 0 0/14px 2px round}
@@ -241,13 +237,28 @@ footer summary::after{font-size:18px}footer summary::after,.fback::after{color:v
 .ser-meta .p{font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.08em;color:#a9a6a0;text-transform:uppercase}
 .ser-hint{display:block}
 @media(min-width:1000px){.ser-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1240px;margin:0 auto;overflow:visible}.ser-item{flex:none}.ser-hint{display:none}}
-.bleed:is(#materialet,#asken,#namnet){min-height:0}
-.bleed:is(#materialet,#asken,#namnet)>img{bottom:auto;height:72svh;object-position:50% 40%;opacity:1}
+.bleed:is(#materialet,#asken){min-height:0}
+.bleed:is(#materialet,#asken)>img{bottom:auto;height:72svh;object-position:50% 40%;opacity:1}
 #asken>img{object-position:50% 30%}
-#namnet p{color:var(--ash);font-size:16px;line-height:1.65;max-width:42ch;margin:22px 0 0}
-.bleed:is(#materialet,#asken,#namnet)::after{bottom:auto;height:72svh;background:linear-gradient(180deg,var(--bg) 0%,transparent 14%,transparent 58%,var(--bg) 100%)}
-.bleed:is(#materialet,#asken,#namnet) .wrap{padding-top:calc(72svh - 90px)}
-@media(min-width:861px){.bleed:is(#materialet,#asken,#namnet)>img,.bleed:is(#materialet,#asken,#namnet)::after{height:100%}.bleed:is(#materialet,#asken,#namnet)::after{background:linear-gradient(90deg,var(--bg) 0%,rgba(10,10,11,.85) 38%,transparent 70%)}.bleed:is(#materialet,#asken,#namnet)>img{left:30%;width:70%}.bleed:is(#materialet,#asken,#namnet) .wrap{padding-top:clamp(120px,14vw,200px)}}
+#namnet{min-height:0}
+#namnet>img{bottom:auto;height:118vw;object-position:50% 100%;opacity:1;filter:brightness(1.3)}
+#namnet::after{bottom:auto;height:118vw;background:linear-gradient(180deg,var(--bg) 0%,transparent 16%,transparent 86%,var(--bg) 100%)}
+#namnet .wrap{padding-top:calc(118vw + 12px)}
+#namnet p{color:var(--ash);font-size:16px;line-height:1.65;max-width:42ch;margin:20px 0 0}
+#namnet .nend{color:var(--bone);font-size:22px;font-weight:300;line-height:1.35;letter-spacing:-.01em;margin-top:32px}
+#namnet .nfoot{font-size:13px;margin-top:24px}
+@media(max-width:860px){#namnet>img{-webkit-mask-image:linear-gradient(180deg,#000 84%,transparent 99%);mask-image:linear-gradient(180deg,#000 84%,transparent 99%)}}
+@media(min-width:861px){
+  #namnet{min-height:min(820px,100svh);align-items:center;margin-bottom:clamp(32px,4vw,56px)}
+  #namnet>img{left:auto;right:0;width:56%;height:100%;object-position:50% 85%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+  #namnet::after{height:100%}
+  #namnet .wrap{padding-block:110px 90px}
+  #namnet h2{font-size:clamp(38px,4.4vw,60px)}
+  #namnet p{max-width:38ch}
+}
+.bleed:is(#materialet,#asken)::after{bottom:auto;height:72svh;background:linear-gradient(180deg,var(--bg) 0%,transparent 14%,transparent 58%,var(--bg) 100%)}
+.bleed:is(#materialet,#asken) .wrap{padding-top:calc(72svh - 90px)}
+@media(min-width:861px){.bleed:is(#materialet,#asken)>img,.bleed:is(#materialet,#asken)::after{height:100%}.bleed:is(#materialet,#asken)::after{background:linear-gradient(90deg,var(--bg) 0%,rgba(10,10,11,.85) 38%,transparent 70%)}.bleed:is(#materialet,#asken)>img{left:30%;width:70%}.bleed:is(#materialet,#asken) .wrap{padding-top:clamp(120px,14vw,200px)}}
 
 .bar{width:min(calc(100% - 24px),420px);justify-content:space-between}
 .pk{display:grid;text-align:left;line-height:1.35}
@@ -604,11 +615,13 @@ footer summary::after{font-size:18px}footer summary::after,.fback::after{color:v
   </section>
 
   <section class="bleed" id="namnet">
-    <img src="bilder/slapljus.jpg" alt="Ett finger drar ett ljust spår i svart Alcantara" loading="lazy">
+    <img src="bilder/franay.jpg" alt="Skalet i svart Alcantara med röd söm. Bakom det syns karossen på en fransk bil från förr som en ljuslinje i mörkret" loading="lazy">
     <div class="wrap">
-      <h2>Franay klädde bilar.<br>Vi klär din telefon.</h2>
-      <p>Jean-Baptiste Franay var vagnstapetserare. 1903 öppnade han sin verkstad utanför Paris, och 1955 byggde huset sin sista kaross.</p>
-      <p>Vi är ett nytt hus. Namnet har vi efter honom.</p>
+      <h2>Franay klädde<br>presidentens bil.</h2>
+      <p>De finaste bilarna såldes en gång nakna: motor, ram, fyra hjul. Sedan lämnade man bilen till någon som klädde den.</p>
+      <p>Jean-Baptiste Franay var sadelmakare och öppnade utanför Paris 1903. 1954 beställde Frankrikes president en bil därifrån. Året efter byggde huset sin sista kaross.</p>
+      <p class="nend">Din telefon kommer också naken.<br>Vi klär den.</p>
+      <p class="nfoot">Maison Frénay är ett nytt hus, uppkallat efter Franay.</p>
     </div>
   </section>
 </main>
