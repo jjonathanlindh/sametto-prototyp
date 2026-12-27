@@ -114,8 +114,8 @@ nav ul a{text-decoration:none}
 .stitched::after{content:"";position:absolute;inset:3px;border-radius:inherit;border:1px dashed rgba(196,20,47,.7);pointer-events:none}
 .bar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:4px;padding:5px;
   transform:translateX(-50%) translateY(170%);transition:transform 1s var(--ease);white-space:nowrap;
-  background:rgba(14,14,16,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(242,240,235,.08);border-radius:999px;box-shadow:0 16px 50px rgba(0,0,0,.55)}
-.barred .bar{transform:translateX(-50%)}
+  background:rgba(14,14,16,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(242,240,235,.08);border-radius:999px}
+.barred .bar{transform:translateX(-50%);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .pick{background:none;border:0;cursor:pointer;min-height:44px;padding:0 10px 0 14px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ash);display:flex;align-items:center;gap:8px}
 .pick i{font-style:normal;color:var(--smoke);transition:transform .4s var(--ease);display:inline-block}
 .listing .pick i{transform:rotate(180deg)}
@@ -176,19 +176,21 @@ summary::after{content:"+";font-family:var(--mono);color:var(--smoke);transition
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0 0 22px;color:var(--ash);font-size:15px;max-width:60ch}
 
-footer .wrap{padding-block:clamp(40px,6vw,88px) calc(130px + env(safe-area-inset-bottom))}
+footer{background:#1d1c1c;--line:rgba(242,240,235,.15)}
+.fname{margin:0 0 clamp(36px,4vw,52px);font-size:clamp(19px,2vw,24px);letter-spacing:.3em;text-transform:uppercase;color:var(--bone)}
+footer .wrap{padding-block:clamp(56px,6vw,88px) calc(130px + env(safe-area-inset-bottom))}
 .frows{border-top:1px solid var(--line)}
-footer summary,.fback{font-size:16px;color:var(--bone);align-items:center;padding:0;min-height:64px}
-footer summary::after{font-size:18px}
+footer summary,.fback{font-size:15px;color:var(--bone);align-items:center;padding:0;min-height:54px}
+footer summary::after{font-size:18px}footer summary::after,.fback::after{color:var(--ash)}
 .fback{display:flex;justify-content:space-between;width:100%;border:0;border-bottom:1px solid var(--line);background:none;font-family:inherit;text-align:left;cursor:pointer}
-.fback::after{content:"→";font-family:var(--mono);color:var(--smoke);transition:transform .4s var(--ease)}
+.fback::after{content:"→";font-family:var(--mono);transition:transform .4s var(--ease)}
 .fback:hover::after{transform:translateX(4px)}
 .fin{padding:0 0 20px}
 .fin a,.fin button{display:flex;align-items:center;min-height:44px;width:100%;padding:0;border:0;background:none;color:var(--ash);font:inherit;font-size:15px;text-align:left;text-decoration:none;cursor:pointer;transition:color .3s}
 .fin a:hover,.fin button:hover{color:var(--bone)}
 .fin p{margin:0;padding:6px 0;font-size:15px;line-height:1.7}
-.fend{margin:32px 0 0;font-size:12.5px;line-height:1.7;color:#86837d}
-.fproto{margin:6px 0 0;font-size:12px;line-height:1.6;color:#86837d;max-width:60ch}
+.fend{margin:32px 0 0;font-size:12.5px;line-height:1.7;color:#a09d97}
+.fproto{margin:6px 0 0;font-size:12px;line-height:1.6;color:#a09d97;max-width:60ch}
 @media(min-width:861px){
   .frows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px;padding-top:28px}
   footer details{border:0}footer summary{cursor:default;min-height:44px}footer summary::after{content:none}
@@ -375,10 +377,11 @@ footer summary::after{font-size:18px}
 /* the bag: a dark sheet that rises over the page. Quiet: no boxes, no lines, the case in its own half light */
 .scrim{position:fixed;inset:0;z-index:44;background:rgba(5,5,6,.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;touch-action:none}
 .carting .scrim{pointer-events:auto}
+.carting .cart{box-shadow:0 -40px 120px rgba(0,0,0,.7)}
 .carting .bar,.carting .toastline{opacity:0!important;pointer-events:none!important;transition:opacity .2s}
 .cart{position:fixed;left:50%;bottom:0;z-index:45;width:min(100%,460px);margin-left:calc(min(100%,460px) / -2);max-height:90dvh;display:flex;flex-direction:column;
   background:radial-gradient(ellipse 80% 46% at 50% 30%,#1b1b1e 0%,#0d0d0f 70%);border-top:1px solid rgba(242,240,235,.07);border-radius:28px 28px 0 0;transform:translateY(100%);
-  padding:0 28px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -40px 120px rgba(0,0,0,.7);overscroll-behavior:contain}
+  padding:0 28px calc(26px + env(safe-area-inset-bottom));overscroll-behavior:contain}
 .cgrab-zone{padding:12px 0 0;touch-action:none}
 .cgrab{width:34px;height:3px;border-radius:3px;background:#2e2e32;margin:0 auto 18px}
 .chead{display:flex;justify-content:space-between;align-items:center}
@@ -597,6 +600,7 @@ footer summary::after{font-size:18px}
 
 <footer>
   <div class="wrap">
+    <p class="fname">Maison Frénay</p>
     <div class="frows" role="navigation" aria-label="Sidfot">
       <details><summary>Ditt köp</summary><div class="fin">
         <a href="#fragor">Frågor</a>
