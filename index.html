@@ -176,27 +176,20 @@ summary::after{content:"+";font-family:var(--mono);color:var(--smoke);transition
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0 0 22px;color:var(--ash);font-size:15px;max-width:60ch}
 
-/* footer: same ground as the page, one fine red seam between the questions and the footer */
-footer .wrap::before{content:"";display:block;height:2px;margin-bottom:14px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='2'%3E%3Crect x='2.5' y='.25' width='9' height='1.5' rx='.75' fill='%23c4142f'/%3E%3C/svg%3E") 0 0/14px 2px round}
-.fname{margin:clamp(72px,8vw,112px) 0 0;font-size:clamp(20px,2.4vw,30px);letter-spacing:.3em;margin-right:-.3em;text-align:center;text-transform:uppercase;color:var(--bone)}
-footer .wrap{padding-block:0 calc(130px + env(safe-area-inset-bottom))}
-footer summary,.fback{font-size:15px;color:var(--bone);align-items:center;padding:0;min-height:54px}
-footer summary::after{font-size:18px}footer summary::after,.fback::after{color:var(--ash)}
-.fback{display:flex;justify-content:space-between;width:100%;border:0;border-bottom:1px solid var(--line);background:none;font-family:inherit;text-align:left;cursor:pointer}
-.fback::after{content:"→";font-family:var(--mono);transition:transform .4s var(--ease)}
-.fback:hover::after{transform:translateX(4px)}
-.fin{padding:0 0 20px}
-.fin a,.fin button{display:flex;align-items:center;min-height:44px;width:100%;padding:0;border:0;background:none;color:var(--ash);font:inherit;font-size:15px;text-align:left;text-decoration:none;cursor:pointer;transition:color .3s}
-.fin a:hover,.fin button:hover{color:var(--bone)}
-.fin p{margin:0;padding:6px 0;font-size:15px;line-height:1.7}
-.fend{margin:32px 0 0;font-size:12.5px;line-height:1.7;color:#a09d97}
-.fproto{margin:6px 0 0;font-size:12px;line-height:1.6;color:#a09d97;max-width:60ch}
-@media(min-width:861px){
-  .frows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px;padding-top:28px}
-  footer details{border:0}footer summary{cursor:default;min-height:44px}footer summary::after{content:none}
-  .fback{border:0;min-height:44px;align-self:start;justify-content:flex-start;gap:12px}
-}
+/* footer: its own dark ground, opened by one red seam running edge to edge */
+footer{background:#040405;margin-top:clamp(56px,7vw,96px)}
+footer::before{content:"";display:block;height:2px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='2'%3E%3Crect x='2.5' y='.25' width='9' height='1.5' rx='.75' fill='%23c4142f'/%3E%3C/svg%3E") 50% 0/14px 2px repeat-x}
+footer .wrap{padding-block:clamp(48px,6vw,80px) calc(130px + env(safe-area-inset-bottom))}
+.frows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.fcol h3{margin:0 0 8px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:#8f8c86}
+.fcol a,.fcol button{display:flex;align-items:center;min-height:44px;width:100%;padding:0;border:0;background:none;color:var(--bone);font:inherit;font-size:15px;text-align:left;text-decoration:none;cursor:pointer;transition:color .3s}
+.fcol a:hover,.fcol button:hover{color:var(--ash)}
+.fcol p{margin:0;padding:8px 0 0;font-size:14px;line-height:1.75;color:var(--ash)}
+.fname{margin:clamp(64px,8vw,112px) 0 0;font-size:clamp(20px,2.4vw,30px);letter-spacing:.3em;margin-right:-.3em;text-align:center;text-transform:uppercase;color:var(--bone)}
+.fend{margin:28px 0 0;font-size:12.5px;line-height:1.7;color:#a09d97;text-align:center}
+.fproto{margin:6px auto 0;font-size:12px;line-height:1.6;color:#8f8c86;max-width:52ch;text-align:center}
+@media(min-width:861px){.frows{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}}
 .fundo{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;margin-top:14px;border-radius:999px;border:1px solid rgba(242,240,235,.45);background:none;color:var(--bone);font:inherit;font-size:15px;cursor:pointer;transition:border-color .3s}
 .fundo:hover{border-color:var(--bone)}
 .fdlg{border:0;padding:0;margin:auto;width:min(560px,100%);max-width:none;max-height:86dvh;border-radius:22px;background:#111113;color:var(--bone);overscroll-behavior:contain}
@@ -241,7 +234,7 @@ footer summary::after{font-size:18px}footer summary::after,.fback::after{color:v
 .bleed:is(#materialet,#asken)>img{bottom:auto;height:72svh;object-position:50% 40%;opacity:1}
 #asken>img{object-position:50% 30%}
 #namnet{min-height:0}
-#namnet img{position:absolute;inset:0 0 auto 0;width:100%;height:100vw;object-fit:cover;object-position:50% 34%;filter:brightness(1.35);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 80%,transparent 100%)}
+#namnet img{position:absolute;inset:0 0 auto 0;width:100%;height:100vw;object-fit:cover;object-position:50% 34%;filter:brightness(1.15);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 80%,transparent 100%)}
 #namnet::after{content:none}
 #namnet .wrap{padding-top:calc(100vw - 8px)}
 #namnet p{color:var(--ash);font-size:16px;line-height:1.65;max-width:42ch;margin:20px 0 0}
@@ -249,7 +242,7 @@ footer summary::after{font-size:18px}footer summary::after,.fback::after{color:v
 #namnet .nfoot{font-size:13px;margin-top:24px}
 @media(min-width:861px){
   #namnet{min-height:min(820px,100svh);align-items:center;margin-bottom:clamp(32px,4vw,56px)}
-  #namnet img{inset:0 0 0 14%;width:86%;height:100%;object-position:0 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
+  #namnet img{inset:0 0 0 14%;width:86%;height:100%;object-position:0 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(180deg,transparent 0,#000 14%,#000 72%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(180deg,transparent 0,#000 14%,#000 72%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
   #namnet .wrap{padding-block:110px 90px}
   #namnet h2{font-size:clamp(38px,4.4vw,60px)}
   #namnet p{max-width:38ch}
@@ -614,8 +607,8 @@ footer summary::after{font-size:18px}footer summary::after,.fback::after{color:v
 
   <section class="bleed" id="namnet">
     <picture>
-      <source media="(min-width:861px)" srcset="bilder/kaross-bred.jpg">
-      <img src="bilder/kaross-mobil.jpg" alt="Karossen på en fransk bil från förr, tecknad som en ljuslinje i mörkret" loading="lazy">
+      <source media="(min-width:861px)" srcset="bilder/statsbil-bred.jpg">
+      <img src="bilder/statsbil-mobil.jpg" alt="Svart fransk limousine från 1950-talet i mörker, med en tänd strålkastare" loading="lazy">
     </picture>
     <div class="wrap">
       <h2>Franay klädde<br>presidentens bil.</h2>
@@ -630,25 +623,27 @@ footer summary::after{font-size:18px}footer summary::after,.fback::after{color:v
 <footer>
   <div class="wrap">
     <div class="frows" role="navigation" aria-label="Sidfot">
-      <details><summary>Ditt köp</summary><div class="fin">
+      <div class="fcol"><h3>Ditt köp</h3>
         <a href="#fragor">Frågor</a>
         <button type="button" data-doc="frakt">Frakt och retur</button>
         <button type="button" data-doc="reklamation">Reklamation</button>
-      </div></details>
-      <details><summary>Villkor</summary><div class="fin">
+      </div>
+      <div class="fcol"><h3>Villkor</h3>
         <button type="button" data-doc="villkor">Köpvillkor</button>
         <button type="button" data-doc="integritet">Integritet och kakor</button>
-      </div></details>
+      </div>
       <!-- PLATSHÅLLARE, byt före lansering: 8 § e-handelslagen (2002:562) kräver namn, adress, e-post, org.nr och momsnr -->
-      <details><summary>Kontakt</summary><div class="fin">
+      <div class="fcol"><h3>Kontakt</h3>
         <p>E-post<br>Bolagsnamn AB<br>Gatan 1, 000 00 Ort<br>Org.nr 000000-0000<br>Moms SE000000000001</p>
-      </div></details>
-      <!-- 10 a § distansavtalslagen: always visible, never inside a closed row -->
-      <button type="button" data-doc="angra" class="fback">Ångra köp</button>
+      </div>
+      <!-- 10 a § distansavtalslagen: always visible -->
+      <div class="fcol"><h3>Ångerrätt</h3>
+        <button type="button" data-doc="angra">Ångra köp</button>
+      </div>
     </div>
+    <p class="fname">Maison Frénay</p>
     <p class="fend">© 2026 Maison Frénay</p>
     <p class="fproto">Prototyp. Namnet är inte registrerat än. Priser, villkor och materialpåståenden är utkast. Bilder och film är AI-genererade.</p>
-    <p class="fname">Maison Frénay</p>
   </div>
 </footer>
 
@@ -1148,11 +1143,6 @@ footer summary::after{font-size:18px}footer summary::after,.fback::after{color:v
   document.querySelectorAll("[data-scramble],.rv").forEach(el => io.observe(el));
   io.observe(hero);
   onScroll(); place();
-  /* footer: folding rows on phones, open columns on wide screens */
-  const wide = matchMedia("(min-width:861px)"), rows = document.querySelectorAll("footer details");
-  const setRows = () => rows.forEach(d => { d.open = wide.matches; d.firstElementChild.tabIndex = wide.matches ? -1 : 0; });
-  rows.forEach(d => d.firstElementChild.addEventListener("click", e => { if (wide.matches) e.preventDefault(); }));
-  wide.addEventListener("change", setRows); setRows();
   /* footer: every legal text opens in the same sheet */
   const fd = $("fdlg");
   document.querySelectorAll("footer [data-doc]").forEach(b => b.addEventListener("click", () => {
