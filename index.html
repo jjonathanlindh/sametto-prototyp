@@ -241,17 +241,15 @@ footer summary::after{font-size:18px}footer summary::after,.fback::after{color:v
 .bleed:is(#materialet,#asken)>img{bottom:auto;height:72svh;object-position:50% 40%;opacity:1}
 #asken>img{object-position:50% 30%}
 #namnet{min-height:0}
-#namnet>img{bottom:auto;height:118vw;object-position:50% 100%;opacity:1;filter:brightness(1.3)}
-#namnet::after{bottom:auto;height:118vw;background:linear-gradient(180deg,var(--bg) 0%,transparent 16%,transparent 86%,var(--bg) 100%)}
-#namnet .wrap{padding-top:calc(118vw + 12px)}
+#namnet img{position:absolute;inset:0 0 auto 0;width:100%;height:100vw;object-fit:cover;object-position:50% 34%;filter:brightness(1.35);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 80%,transparent 100%)}
+#namnet::after{content:none}
+#namnet .wrap{padding-top:calc(100vw - 8px)}
 #namnet p{color:var(--ash);font-size:16px;line-height:1.65;max-width:42ch;margin:20px 0 0}
 #namnet .nend{color:var(--bone);font-size:22px;font-weight:300;line-height:1.35;letter-spacing:-.01em;margin-top:32px}
 #namnet .nfoot{font-size:13px;margin-top:24px}
-@media(max-width:860px){#namnet>img{-webkit-mask-image:linear-gradient(180deg,#000 84%,transparent 99%);mask-image:linear-gradient(180deg,#000 84%,transparent 99%)}}
 @media(min-width:861px){
   #namnet{min-height:min(820px,100svh);align-items:center;margin-bottom:clamp(32px,4vw,56px)}
-  #namnet>img{left:auto;right:0;width:56%;height:100%;object-position:50% 85%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
-  #namnet::after{height:100%}
+  #namnet img{inset:0 0 0 14%;width:86%;height:100%;object-position:0 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
   #namnet .wrap{padding-block:110px 90px}
   #namnet h2{font-size:clamp(38px,4.4vw,60px)}
   #namnet p{max-width:38ch}
@@ -615,11 +613,14 @@ footer summary::after{font-size:18px}footer summary::after,.fback::after{color:v
   </section>
 
   <section class="bleed" id="namnet">
-    <img src="bilder/franay.jpg" alt="Skalet i svart Alcantara med röd söm. Bakom det syns karossen på en fransk bil från förr som en ljuslinje i mörkret" loading="lazy">
+    <picture>
+      <source media="(min-width:861px)" srcset="bilder/kaross-bred.jpg">
+      <img src="bilder/kaross-mobil.jpg" alt="Karossen på en fransk bil från förr, tecknad som en ljuslinje i mörkret" loading="lazy">
+    </picture>
     <div class="wrap">
       <h2>Franay klädde<br>presidentens bil.</h2>
-      <p>De finaste bilarna såldes en gång nakna: motor, ram, fyra hjul. Sedan lämnade man bilen till någon som klädde den.</p>
-      <p>Jean-Baptiste Franay var sadelmakare och öppnade utanför Paris 1903. 1954 beställde Frankrikes president en bil därifrån. Året efter byggde huset sin sista kaross.</p>
+      <p>De finaste bilarna såldes en gång nakna. Motor, ram, fyra hjul. Sedan lämnade man bilen till någon som klädde den.</p>
+      <p>Utanför Paris hette han Franay. 1954 beställde Frankrikes president en bil därifrån.</p>
       <p class="nend">Din telefon kommer också naken.<br>Vi klär den.</p>
       <p class="nfoot">Maison Frénay är ett nytt hus, uppkallat efter Franay.</p>
     </div>
