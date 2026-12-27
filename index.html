@@ -241,14 +241,22 @@ footer .wrap{padding-block:clamp(48px,6vw,80px) calc(130px + env(safe-area-inset
 .finale .wrap{position:relative;margin-top:-30vw}
 .finale .wrap>p.mono{margin:0;color:var(--bone);text-shadow:0 0 14px #0a0a0b,0 0 6px #0a0a0b}
 .finale h2{margin-top:16px}
-.finale .lede{margin:22px auto 0;max-width:none;color:var(--bone);line-height:1.6}
-.finale .lede+.lede{margin-top:14px}.finale .last{color:var(--ash)}
+.finale .lede{font-size:clamp(13px,4.2vw,16px);margin:22px auto 0;max-width:none;color:var(--bone);line-height:1.6}
+.finale .lede+.lede{margin-top:14px}
+/* the story arrives one beat at a time */
+@media(prefers-reduced-motion:no-preference){
+  .finale .wrap>*{opacity:0;transition:opacity 1.4s var(--ease)}
+  .finale .wrap.in>*{opacity:1}
+  .finale .wrap.in>:nth-child(3){transition-delay:.6s}
+  .finale .wrap.in>:nth-child(4){transition-delay:1.4s}
+  .finale .wrap.in>:nth-child(5){transition-delay:2.4s}
+}
 @media(min-width:861px){
   .finale{position:relative;padding:0;text-align:left}
   .finale img{height:max(600px,min(56.25vw,100svh));object-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 72%,transparent 100%)}
   .finale .wrap{position:absolute;left:max(64px,7vw);bottom:clamp(120px,17svh,190px);width:auto;max-width:44vw;margin:0;padding:0}
   .finale h2{font-size:clamp(44px,4.6vw,76px)}
-  .finale .lede{margin-inline:0}
+  .finale .lede{margin-inline:0;font-size:clamp(16px,1.3vw,18px)}
 }
 .bleed:is(#materialet,#asken)::after{bottom:auto;height:72svh;background:linear-gradient(180deg,var(--bg) 0%,transparent 14%,transparent 58%,var(--bg) 100%)}
 .bleed:is(#materialet,#asken) .wrap{padding-top:calc(72svh - 90px)}
@@ -615,10 +623,10 @@ footer .wrap{padding-block:clamp(48px,6vw,80px) calc(130px + env(safe-area-inset
     </picture>
     <div class="wrap rv">
       <p class="mono">Utanför Paris / <b>1903</b></p>
-      <h2>Frénay börjar <br>med Franay.</h2>
-      <p class="lede">En sadelmakare öppnar sin verkstad.<br>Han heter Jean-Baptiste Franay.</p>
-      <p class="lede">1954 klär hans hus presidentens bil.<br>Året därpå bygger de sin sista kaross.</p>
-      <p class="lede last">Vi är ett nytt hus med namn efter honom.<br>Vi klär det du håller i varje dag.</p>
+      <h2>Han började <br>som sadelmakare.</h2>
+      <p class="lede">Jean-Baptiste Franay öppnar egen verkstad.<br>51 år senare beställer presidenten sin bil.</p>
+      <p class="lede">1955 bygger huset sin sista kaross.<br>Sedan blir det tyst.</p>
+      <p class="lede last">I dag får ett nytt hus namn efter honom.<br>Maison Frénay. För det du håller varje dag.</p>
     </div>
   </section>
 </main>
