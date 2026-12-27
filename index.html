@@ -503,7 +503,7 @@ footer .wrap{padding-block:clamp(48px,6vw,80px) calc(130px + env(safe-area-inset
     <div class="under">
       <p class="nm">Svart Alcantara</p>
       <a class="rate mono" href="#omdomen"><span class="stars">★★★★★</span> 4,9 / 128 omdömen <i>exempel</i></a>
-      <p class="sp mono" id="spec"><b id="heroModel">iPhone 17 Pro</b> / <span id="heroStitch">Röd söm</span></p>
+      <p class="sp mono" id="spec"><b id="heroModel">iPhone 18 Pro</b> / <span id="heroStitch">Röd söm</span></p>
       <div class="opts">
         <div class="swatches" id="stitch" role="group" aria-label="Söm" style="display:flex;gap:6px"></div>
         <span class="sep" aria-hidden="true"></span>
@@ -514,7 +514,7 @@ footer .wrap{padding-block:clamp(48px,6vw,80px) calc(130px + env(safe-area-inset
 
   <ul class="models" id="models" role="listbox" aria-label="Din telefon"></ul>
   <div class="bar" id="bar">
-    <button class="pick" id="pick" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="pk"><span id="pickName">iPhone 17 Pro</span><small id="sum">1 199 kr</small></span><i>⌄</i></button>
+    <button class="pick" id="pick" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="pk"><span id="pickName">iPhone 18 Pro</span><small id="sum">1 199 kr</small></span><i>⌄</i></button>
     <button class="buybtn stitched" id="cta" type="button"><span class="lbl" id="ctaLbl">Lägg i varukorgen</span><span class="ar" id="ctaAr" aria-hidden="true">→</span></button>
   </div>
   <p class="toastline mono" id="toast" aria-live="polite"></p>
@@ -786,7 +786,7 @@ footer .wrap{padding-block:clamp(48px,6vw,80px) calc(130px + env(safe-area-inset
   if (SHOP) { PRICE.case = SHOP.case[0].price / 100; if (SHOP.wallet) PRICE.wallet = SHOP.wallet.price / 100; if (SHOP.folio) PRICE.folio = SHOP.folio / 100; }
   const kr = n => n.toLocaleString("sv-SE").replace(/\s/g, "\u00a0") + "\u00a0kr";
   document.querySelectorAll("[data-price]").forEach(e => e.textContent = kr(PRICE[e.dataset.price]));
-  let stitch = "rod", model = "iPhone 17 Pro", mag = false, bag = 0, noteT;
+  let stitch = "rod", model = "iPhone 18 Pro", mag = false, bag = 0, noteT;
   const spec = $("spec");
   /* the variant line rolls: the old text leaves upwards, the new comes in from below */
   function swapSpec(fn){
