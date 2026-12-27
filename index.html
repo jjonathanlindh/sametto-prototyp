@@ -233,19 +233,25 @@ footer .wrap{padding-block:clamp(48px,6vw,80px) calc(130px + env(safe-area-inset
 .bleed:is(#materialet,#asken){min-height:0}
 .bleed:is(#materialet,#asken)>img{bottom:auto;height:72svh;object-position:50% 40%;opacity:1}
 #asken>img{object-position:50% 30%}
-#namnet{min-height:0}
-#namnet img{position:absolute;inset:0 0 auto 0;width:100%;height:100vw;object-fit:cover;object-position:50% 34%;filter:brightness(1.15);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 80%,transparent 100%)}
-#namnet::after{content:none}
-#namnet .wrap{padding-top:calc(100vw - 8px)}
-#namnet p{color:var(--ash);font-size:16px;line-height:1.65;max-width:42ch;margin:20px 0 0}
-#namnet .nend{color:var(--bone);font-size:22px;font-weight:300;line-height:1.35;letter-spacing:-.01em;margin-top:32px}
-#namnet .nfoot{font-size:13px;margin-top:24px}
+/* finale: closes the page the way the film opens it, full image and one centred line */
+.finale{padding:0 0 clamp(40px,5vw,72px);overflow:hidden;text-align:center}
+.finale img{width:100%;height:118vw;object-fit:cover;object-position:50% 40%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 66%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 66%,transparent 100%)}
+.finale .wrap{position:relative;margin-top:-22vw}
+.finale .mono{margin:0}.finale .wrap>p.mono{color:var(--bone);text-shadow:0 0 14px #0a0a0b,0 0 6px #0a0a0b}
+.finale h2{margin-top:16px;text-wrap:balance}
+.finale .lede{margin-inline:auto;max-width:34ch;text-wrap:balance}
+.finale .readout{max-width:440px;margin:40px auto 0;text-align:left}
+.finale .readout b{text-align:right}
+.finale .nend{margin:clamp(72px,8vw,112px) 0 0;font-size:clamp(26px,3vw,40px);font-weight:200;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+.finale .nfoot{margin:20px 0 0;font-size:13px;color:var(--ash)}
 @media(min-width:861px){
-  #namnet{min-height:min(820px,100svh);align-items:center;margin-bottom:clamp(32px,4vw,56px)}
-  #namnet img{inset:0 0 0 14%;width:86%;height:100%;object-position:0 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(180deg,transparent 0,#000 14%,#000 72%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(180deg,transparent 0,#000 14%,#000 72%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
-  #namnet .wrap{padding-block:110px 90px}
-  #namnet h2{font-size:clamp(38px,4.4vw,60px)}
-  #namnet p{max-width:38ch}
+  .finale img{height:min(56.25vw,100svh);object-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 62%,transparent 100%)}
+  .finale .wrap{margin-top:max(-12.5vw,-21svh)}
+  .finale h2{font-size:clamp(44px,4.8vw,68px)}.finale h2 br{display:none}
+  .finale .lede{max-width:46ch}
+  .finale .readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;max-width:none;margin-top:56px}
+  .finale .readout div{display:block;padding:16px 0 0;border-bottom:0;border-top:1px solid var(--line)}
+  .finale .readout b{display:block;margin-top:6px;text-align:left}
 }
 .bleed:is(#materialet,#asken)::after{bottom:auto;height:72svh;background:linear-gradient(180deg,var(--bg) 0%,transparent 14%,transparent 58%,var(--bg) 100%)}
 .bleed:is(#materialet,#asken) .wrap{padding-top:calc(72svh - 90px)}
@@ -605,15 +611,20 @@ footer .wrap{padding-block:clamp(48px,6vw,80px) calc(130px + env(safe-area-inset
     </div>
   </section>
 
-  <section class="bleed" id="namnet">
+  <section class="finale" id="namnet">
     <picture>
-      <source media="(min-width:861px)" srcset="bilder/statsbil-bred.jpg">
+      <source media="(min-width:861px)" srcset="bilder/statsbil-mitt.jpg">
       <img src="bilder/statsbil-mobil.jpg" alt="Svart fransk limousine från 1950-talet i mörker, med en tänd strålkastare" loading="lazy">
     </picture>
-    <div class="wrap">
-      <h2>Franay klädde<br>presidentens bil.</h2>
-      <p>De finaste bilarna såldes en gång nakna. Motor, ram, fyra hjul. Sedan lämnade man bilen till någon som klädde den.</p>
-      <p>Utanför Paris hette han Franay. 1954 beställde Frankrikes president en bil därifrån.</p>
+    <div class="wrap rv">
+      <p class="mono">Namnet / <b>Franay</b></p>
+      <h2>Franay klädde <br>presidentens bil.</h2>
+      <p class="lede">De finaste bilarna såldes en gång nakna. Franay var en av dem som klädde dem.</p>
+      <div class="readout mono">
+        <div><span>Karossmakare</span><b data-scramble>Franay, utanför Paris</b></div>
+        <div><span>Beställare</span><b data-scramble>Frankrikes president</b></div>
+        <div><span>År</span><b data-scramble>1954</b></div>
+      </div>
       <p class="nend">Din telefon kommer också naken.<br>Vi klär den.</p>
       <p class="nfoot">Maison Frénay är ett nytt hus, uppkallat efter Franay.</p>
     </div>
