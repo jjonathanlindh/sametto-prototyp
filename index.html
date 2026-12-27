@@ -186,8 +186,8 @@ footer .wrap{padding-block:clamp(48px,6vw,80px) calc(130px + env(safe-area-inset
 .fcol a,.fcol button{display:flex;align-items:center;min-height:44px;width:100%;padding:0;border:0;background:none;color:var(--bone);font:inherit;font-size:15px;text-align:left;text-decoration:none;cursor:pointer;transition:color .3s}
 .fcol a:hover,.fcol button:hover{color:var(--ash)}
 .fcol p{margin:0;padding:8px 0 0;font-size:14px;line-height:1.75;color:var(--ash)}
-.fname{margin:clamp(64px,8vw,112px) 0 0;font-size:clamp(20px,2.4vw,30px);letter-spacing:.3em;margin-right:-.3em;text-align:center;text-transform:uppercase;color:var(--bone)}
-.fend{margin:28px 0 0;font-size:12.5px;line-height:1.7;color:#a09d97;text-align:center}
+.fname{margin:0 0 clamp(48px,6vw,80px);font-size:clamp(20px,2.4vw,30px);letter-spacing:.3em;margin-right:-.3em;text-align:center;text-transform:uppercase;color:var(--bone)}
+.fend{margin:clamp(48px,6vw,80px) 0 0;font-size:12.5px;line-height:1.7;color:#a09d97;text-align:center}
 .fproto{margin:6px auto 0;font-size:12px;line-height:1.6;color:#8f8c86;max-width:52ch;text-align:center}
 @media(min-width:861px){.frows{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}}
 .fundo{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;margin-top:14px;border-radius:999px;border:1px solid rgba(242,240,235,.45);background:none;color:var(--bone);font:inherit;font-size:15px;cursor:pointer;transition:border-color .3s}
@@ -233,18 +233,22 @@ footer .wrap{padding-block:clamp(48px,6vw,80px) calc(130px + env(safe-area-inset
 .bleed:is(#materialet,#asken){min-height:0}
 .bleed:is(#materialet,#asken)>img{bottom:auto;height:72svh;object-position:50% 40%;opacity:1}
 #asken>img{object-position:50% 30%}
-/* finale: closes the page the way the film opens it, full image and one centred line */
-.finale{padding:0 0 clamp(56px,6vw,88px);overflow:hidden;text-align:center}
-.finale img{width:100%;height:125vw;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 58%,transparent 96%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 58%,transparent 96%)}
+/* finale: closes the page the way the film opens it. Phone: image, centred lines. Desktop: lines in the dark left half */
+.finale{padding:0 0 clamp(40px,6vw,88px);overflow:hidden;text-align:center}
+.finale picture.rv{display:block;opacity:1;transform:none}
+.finale img{display:block;width:100%;height:125vw;object-fit:cover;filter:brightness(.45);transition:filter 2.8s var(--ease);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 58%,transparent 96%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 58%,transparent 96%)}
+.finale picture.in img{filter:none}
 .finale .wrap{position:relative;margin-top:-30vw}
-.finale .mono{margin:0}.finale .wrap>p.mono{color:var(--bone);text-shadow:0 0 14px #0a0a0b,0 0 6px #0a0a0b}
-.finale h2{margin-top:16px;text-wrap:balance}
-.finale .lede{margin-inline:auto;max-width:34ch;text-wrap:balance}
+.finale .wrap>p.mono{margin:0;color:var(--bone);text-shadow:0 0 14px #0a0a0b,0 0 6px #0a0a0b}
+.finale h2{margin-top:16px}
+.finale .lede{margin:22px auto 0;max-width:none;color:var(--bone);line-height:1.6}
+.finale .lede+.lede{margin-top:14px;color:var(--ash)}
 @media(min-width:861px){
-  .finale img{height:min(56.25vw,100svh);object-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 62%,transparent 100%)}
-  .finale .wrap{margin-top:max(-12.5vw,-21svh)}
-  .finale h2{font-size:clamp(44px,4.8vw,68px)}.finale h2 br{display:none}
-  .finale .lede{max-width:46ch}
+  .finale{position:relative;padding:0;text-align:left}
+  .finale img{height:max(600px,min(56.25vw,100svh));object-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 72%,transparent 100%)}
+  .finale .wrap{position:absolute;left:max(64px,7vw);bottom:clamp(120px,17svh,190px);width:auto;max-width:44vw;margin:0;padding:0}
+  .finale h2{font-size:clamp(44px,4.6vw,76px)}
+  .finale .lede{margin-inline:0}
 }
 .bleed:is(#materialet,#asken)::after{bottom:auto;height:72svh;background:linear-gradient(180deg,var(--bg) 0%,transparent 14%,transparent 58%,var(--bg) 100%)}
 .bleed:is(#materialet,#asken) .wrap{padding-top:calc(72svh - 90px)}
@@ -605,20 +609,22 @@ footer .wrap{padding-block:clamp(48px,6vw,80px) calc(130px + env(safe-area-inset
   </section>
 
   <section class="finale" id="namnet">
-    <picture>
+    <picture class="rv">
       <source media="(min-width:861px)" srcset="bilder/palats-bred.jpg">
       <img src="bilder/palats-mobil.jpg" alt="Framskärmen på en svart limousine i mörker, med guldljus från en palatsport längst bak" loading="lazy">
     </picture>
     <div class="wrap rv">
       <p class="mono">Utanför Paris / <b>1954</b></p>
       <h2>Franay klädde <br>presidentens bil.</h2>
-      <p class="lede">Maison Frénay är ett nytt&nbsp;hus, uppkallat efter Franay.</p>
+      <p class="lede">Beställningen kom från Élyséepalatset.<br>Till ett hus grundat av en sadelmakare.</p>
+      <p class="lede">Vi är ett nytt hus med namn efter Franay.<br>Vi klär det du håller i varje dag.</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
+    <p class="fname">Maison Frénay</p>
     <div class="frows" role="navigation" aria-label="Sidfot">
       <div class="fcol"><h3>Ditt köp</h3>
         <a href="#fragor">Frågor</a>
@@ -638,7 +644,6 @@ footer .wrap{padding-block:clamp(48px,6vw,80px) calc(130px + env(safe-area-inset
         <button type="button" data-doc="angra">Ångra köp</button>
       </div>
     </div>
-    <p class="fname">Maison Frénay</p>
     <p class="fend">© 2026 Maison Frénay</p>
     <p class="fproto">Prototyp. Namnet är inte registrerat än. Priser, villkor och materialpåståenden är utkast. Bilder och film är AI-genererade.</p>
   </div>
